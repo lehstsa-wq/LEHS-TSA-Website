@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle, Calendar, BookOpen, Instagram } from 'lucide-react';
+import { CheckCircle, Calendar, BookOpen, FileText } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { SectionHeader } from '../components/sections';
 import { TOTAL_COMPETITIONS } from '../data/competitions';
 
 const NEXT_STEPS = [
-  { to: '/events',        icon: Calendar, label: 'Check the calendar', desc: 'See when the next meeting and competition deadlines land.' },
-  { to: '/competitions',  icon: BookOpen, label: 'Pick your events',   desc: `Browse all ${TOTAL_COMPETITIONS} events and this season's themes before you choose.` },
-  { to: '/resources',     icon: Instagram, label: 'Get the resources', desc: 'Study guides, rulebooks and prep material for your event.' },
+  { to: '/events',        icon: Calendar, label: 'Check the calendar', desc: 'See when the next meeting and deadlines are.' },
+  { to: '/competitions',  icon: BookOpen, label: 'Pick your events',   desc: `Look through all ${TOTAL_COMPETITIONS} events and this year's themes.` },
+  { to: '/resources',     icon: FileText, label: 'Get the study guides', desc: 'Rulebooks and prep material for your event.' },
 ];
 
 /** Landing page after a form submission, so a completed action has somewhere to go. */
@@ -24,16 +24,16 @@ const ThankYou: React.FC = () => (
         <div className="flex justify-center mb-5">
           <span
             className="grid h-14 w-14 place-items-center rounded-full"
-            style={{ background: 'color-mix(in srgb, var(--c-green) 18%, var(--c-bg))', color: 'var(--c-green)' }}
+            style={{ background: 'color-mix(in srgb, var(--accent) 18%, var(--c-bg))', color: 'var(--accent)' }}
           >
             <CheckCircle size={28} />
           </span>
         </div>
         <SectionHeader
           as="h1"
-          eyebrow="Received"
-          title="Thanks, we have got your message"
-          dek="An officer will reply within two school days. If it is urgent, find us at a Tuesday meeting or reach out on Instagram."
+          eyebrow="Sent"
+          title="Thanks, we got your message"
+          dek="An officer will reply within two school days. If it's urgent, find us at a Tuesday meeting or message us on Instagram."
         />
       </div>
     </section>
@@ -48,7 +48,7 @@ const ThankYou: React.FC = () => (
               <Link key={s.to} to={s.to} className="card group">
                 <Icon size={18} className="mb-3 text-electric-400" />
                 <h3 className="font-bold text-ink mb-1">{s.label}</h3>
-                <p className="text-sm text-ink-dim leading-relaxed">{s.desc}</p>
+                <p className="text-base text-ink-dim leading-relaxed">{s.desc}</p>
               </Link>
             );
           })}

@@ -45,8 +45,8 @@ const OppCard: React.FC<{ opp: Opportunity; index: number }> = ({ opp, index }) 
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 20 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.06, 0.4) }}
       className="group bg-space-800 border border-space-500/30 rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
@@ -65,13 +65,13 @@ const OppCard: React.FC<{ opp: Opportunity; index: number }> = ({ opp, index }) 
           </div>
           <div className="flex flex-col items-end gap-1.5">
             <span
-              className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg"
+              className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg"
               style={{ background: tint(cfg.color, 9), color: cfg.color }}
             >
               {cfg.label}
             </span>
             {opp.featured && (
-              <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-gold-100 text-gold-600">
+              <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-gold-100 text-gold-600">
                 Featured
               </span>
             )}
@@ -79,13 +79,13 @@ const OppCard: React.FC<{ opp: Opportunity; index: number }> = ({ opp, index }) 
         </div>
 
         {/* Title + Org */}
-        <h3 className="font-black text-ink text-lg leading-snug mb-1 group-hover:text-electric-400 transition-colors">
+        <h3 className="font-semibold text-ink text-lg leading-snug mb-1 group-hover:text-electric-400 transition-colors">
           {opp.title}
         </h3>
         <p className="text-sm font-semibold text-ink-muted mb-3">{opp.organization}</p>
 
         {/* Description */}
-        <p className="text-sm text-ink-dim leading-relaxed line-clamp-3 flex-1 mb-4">
+        <p className="text-base text-ink-dim leading-relaxed line-clamp-3 flex-1 mb-4">
           {opp.description}
         </p>
 
@@ -93,7 +93,7 @@ const OppCard: React.FC<{ opp: Opportunity; index: number }> = ({ opp, index }) 
         {opp.tags && opp.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {opp.tags.map(tag => (
-              <span key={tag} className="flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-space-700 text-ink-dim border border-space-500/30">
+              <span key={tag} className="flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md bg-space-700 text-ink-dim border border-space-500/30">
                 <Tag size={9} /> {tag}
               </span>
             ))}
@@ -141,8 +141,8 @@ const FeaturedSpotlight: React.FC<{ opp: Opportunity }> = ({ opp }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ y: 24 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
       className="relative rounded-3xl overflow-hidden border border-space-500/30 shadow-card-hover mb-12"
       style={{ background: tint(cfg.color, 9) }}
@@ -155,14 +155,14 @@ const FeaturedSpotlight: React.FC<{ opp: Opportunity }> = ({ opp }) => {
           </div>
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg" style={{ background: tint(cfg.color, 9), color: cfg.color }}>
+              <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg" style={{ background: tint(cfg.color, 9), color: cfg.color }}>
                 {cfg.label}
               </span>
-              <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-gold-100 text-gold-600">
+              <span className="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-gold-100 text-gold-600">
                 Featured Opportunity
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-ink mb-1">{opp.title}</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-ink mb-1">{opp.title}</h2>
             <p className="text-base font-semibold text-ink-muted mb-3">{opp.organization}</p>
             <p className="text-ink-dim leading-relaxed mb-5 max-w-2xl">{opp.description}</p>
             <div className="flex flex-wrap items-center gap-4">
@@ -228,15 +228,15 @@ const Opportunities: React.FC = () => {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-space-800 border-b border-space-500/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 text-xs font-bold tracking-wider text-electric-500 uppercase bg-electric-50 rounded-full border border-electric-200">
               Member Opportunities
             </div>
-            <h1 className="text-5xl sm:text-6xl font-black tracking-tight text-ink leading-[1.05] mb-4">
+            <h1 className="hero-title mb-4">
               Your Next <span className="text-electric-500">Big Break</span>
             </h1>
             <p className="text-xl text-ink-dim max-w-2xl leading-relaxed mb-8">
-              Scholarships, internships, summer programs, and competitions, curated by your officers, updated regularly.
+              Scholarships, internships, summer programs, and contests that our officers think are worth a look.
             </p>
 
             {/* Stat chips */}
@@ -249,12 +249,12 @@ const Opportunities: React.FC = () => {
               ].map((chip, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ scale: 0.9 }}
+                  animate={{ scale: 1 }}
                   transition={{ delay: 0.15 + i * 0.07 }}
                   className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-space-700 border border-space-500/30 shadow-card"
                 >
-                  <span className="text-2xl font-black" style={{ color: chip.color }}>{chip.val}</span>
+                  <span className="text-2xl font-bold" style={{ color: chip.color }}>{chip.val}</span>
                   <span className="text-xs text-ink-muted font-medium">{chip.label}</span>
                 </motion.div>
               ))}
@@ -268,8 +268,8 @@ const Opportunities: React.FC = () => {
         {/* Urgent deadline banner */}
         {urgentCount > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: -8 }}
+            animate={{ y: 0 }}
             className="flex items-center gap-3 px-5 py-3.5 rounded-xl bg-gold-100 border border-gold-200/30 text-gold-500 mb-8 text-sm font-semibold"
           >
             <Clock size={16} className="shrink-0" />
@@ -305,7 +305,7 @@ const Opportunities: React.FC = () => {
                 >
                   <Icon size={12} />
                   {cfg.label}
-                  <span className={`ml-0.5 px-1.5 py-0.5 rounded text-[10px] font-black ${active ? 'text-on-accent' : 'bg-space-700 text-ink-muted'}`}>
+                  <span className={`ml-0.5 px-1.5 py-0.5 rounded text-xs font-bold ${active ? 'text-on-accent' : 'bg-space-700 text-ink-muted'}`}>
                     {count}
                   </span>
                 </button>
@@ -328,7 +328,7 @@ const Opportunities: React.FC = () => {
         {filtered.length === 0 ? (
           <div className="text-center py-12 bg-space-800 border border-dashed border-space-500/30 rounded-2xl">
             <Globe size={44} className="mx-auto text-ink-muted mb-3" />
-            <h3 className="font-bold text-ink mb-1">No opportunities found</h3>
+            <h3 className="font-bold text-ink mb-1">Nothing matches</h3>
             <p className="text-sm text-ink-dim">
               {opportunities.length === 0
                 ? 'Check back soon, officers post new opportunities regularly.'
@@ -343,8 +343,8 @@ const Opportunities: React.FC = () => {
 
         {/* Bottom CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="mt-14 p-8 bg-electric-500/10 border border-electric-500/20 rounded-3xl flex flex-col sm:flex-row items-center gap-6"
@@ -353,9 +353,9 @@ const Opportunities: React.FC = () => {
             <BookOpen size={24} />
           </div>
           <div className="text-center sm:text-left">
-            <h3 className="font-black text-ink text-lg mb-1">Know of an opportunity?</h3>
+            <h3 className="font-semibold text-ink text-lg mb-1">Know of an opportunity?</h3>
             <p className="text-sm text-ink-dim">
-              Share scholarships, programs, or competitions with an officer and they'll post it here for all members.
+              Tell an officer about it and they'll post it here for everyone.
             </p>
           </div>
           <a

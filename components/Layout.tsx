@@ -5,13 +5,12 @@ import {
   LogIn, LayoutDashboard, LogOut, ChevronDown,
   Search, Users, Calendar, BookOpen,
   Newspaper, Cpu, ExternalLink, ArrowRight,
-  Command, Home, Info, Phone, Sun, Moon
+  Command, Home, Info, Phone
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
-import { useTheme } from '../context/ThemeContext';
 import { Breadcrumbs } from './Breadcrumbs';
 
 /* ─────────────────────────────────────────────────────────────
@@ -35,28 +34,28 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Chapter',
     links: [
-      { name: 'Home',        path: '/',            icon: Home,      desc: 'Back to the start' },
-      { name: 'About',       path: '/about',       icon: Info,      desc: 'Our story & mission' },
-      { name: 'Officers',    path: '/officers',    icon: Users,     desc: 'Meet the leadership team' },
-      { name: 'News',        path: '/news',        icon: Newspaper, desc: 'Announcements & updates' },
+      { name: 'Home',        path: '/',            icon: Home,      desc: 'The front page' },
+      { name: 'About',       path: '/about',       icon: Info,      desc: 'Who we are' },
+      { name: 'Officers',    path: '/officers',    icon: Users,     desc: 'Who runs the chapter' },
+      { name: 'News',        path: '/news',        icon: Newspaper, desc: 'Announcements and deadlines' },
     ]
   },
   {
     label: 'Compete',
     links: [
-      { name: 'Competitions',   path: '/competitions',   icon: Cpu,      desc: 'Explore TSA events' },
-      { name: 'Teams',          path: '/teams',          icon: Users,    desc: 'Form & join competition teams' , authOnly: true },
-      { name: 'Opportunities',  path: '/opportunities',  icon: BookOpen, desc: 'Scholarships, programs & more' , authOnly: true },
-      { name: 'Events',         path: '/events',         icon: Calendar, desc: 'Meetings & calendar' },
+      { name: 'Competitions',   path: '/competitions',   icon: Cpu,      desc: 'Every event you can enter' },
+      { name: 'Teams',          path: '/teams',          icon: Users,    desc: 'Find or start a team' , authOnly: true },
+      { name: 'Opportunities',  path: '/opportunities',  icon: BookOpen, desc: 'Scholarships and programs' , authOnly: true },
+      { name: 'Events',         path: '/events',         icon: Calendar, desc: 'Meetings and dates' },
     ]
   },
   {
     label: 'Connect',
     links: [
-      { name: 'Resources', path: '/resources', icon: BookOpen, desc: 'Guides, PDFs & links' },
-      { name: 'Directory', path: '/directory', icon: Users,    desc: 'Member roster & skills' },
-      { name: 'Join',      path: '/join',      icon: Users,    desc: 'Become a member' },
-      { name: 'Contact',   path: '/contact',   icon: Phone,    desc: 'Get in touch' },
+      { name: 'Resources', path: '/resources', icon: BookOpen, desc: 'Study guides and links' },
+      { name: 'Directory', path: '/directory', icon: Users,    desc: 'Find other members' },
+      { name: 'Join',      path: '/join',      icon: Users,    desc: 'How to sign up' },
+      { name: 'Contact',   path: '/contact',   icon: Phone,    desc: 'Send us a message' },
     ]
   },
 ];
@@ -78,7 +77,6 @@ export const Navbar: React.FC = () => {
   const navigate   = useNavigate();
   const { logout, isAuthenticated, user } = useAuth();
   const { announcements } = useData();
-  const { theme, toggleTheme } = useTheme();
 
   // Unread announcement count, timestamp-based so mock/Firestore ID mismatches
   // never cause a permanent badge. Counts announcements dated after last clear.
@@ -157,23 +155,20 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-space-900 border-b border-space-500/60 shadow-nav'
-            : 'bg-transparent border-b border-transparent'
-        }`}
+        aria-label="Main"
+        className={`fixed top-0 left-0 right-0 z-50 bg-space-900 transition-shadow duration-300 ${scrolled ? 'shadow-nav' : ''}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
 
             {/* ── Logo ── */}
-            <Link to="/" className="flex items-center gap-3 group shrink-0">
+            <Link to="/" aria-label="LEHS TSA home" className="flex items-center gap-3 group shrink-0">
               <div className="brand-mark w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 group-hover:scale-105" style={{ backgroundColor: 'var(--accent)' }}>
                 <Cpu size={18} />
               </div>
               <div className="hidden sm:flex flex-col leading-none">
-                <span className="font-bold text-sm text-ink tracking-tight" style={{ fontFamily: 'var(--font-body)' }}>LEHS TSA</span>
-                <span className="text-[10px] text-ink-muted mt-0.5 tracking-wide uppercase" style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>Little Elm, TX</span>
+                <span className="font-heading font-semibold text-base text-ink">LEHS TSA</span>
+                <span className="text-xs text-ink-muted mt-1 tracking-wider uppercase font-semibold">Little Elm, TX</span>
               </div>
             </Link>
 
@@ -200,9 +195,9 @@ export const Navbar: React.FC = () => {
                   <AnimatePresence>
                     {activeGroup === group.label && (
                       <motion.div
-                        initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                        initial={{ y: -8, scale: 0.96 }}
+                        animate={{ y: 0, scale: 1 }}
+                        exit={{ y: -8, scale: 0.96 }}
                         transition={{ duration: 0.15, ease: 'easeOut' }}
                         onMouseLeave={() => setActiveGroup(null)}
                         className="absolute top-full left-0 mt-2 w-64 glass rounded-2xl shadow-modal py-2 overflow-hidden"
@@ -228,7 +223,7 @@ export const Navbar: React.FC = () => {
                               </div>
                               <div>
                                 <div className="text-sm font-medium">{link.name}</div>
-                                <div className="text-[11px] text-ink-muted">{link.desc}</div>
+                                <div className="text-xs text-ink-muted">{link.desc}</div>
                               </div>
                             </Link>
                           );
@@ -242,24 +237,15 @@ export const Navbar: React.FC = () => {
 
             {/* ── Right actions ── */}
             <div className="hidden lg:flex items-center gap-2">
-              {/* Theme toggle */}
-              <button
-                onClick={toggleTheme}
-                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-space-600/50 transition-all duration-200"
-              >
-                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-              </button>
-
               {/* Search / Command Palette */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-space-600/50 border border-space-500/50 text-ink-muted text-sm hover:border-electric-300 hover:text-ink transition-all duration-200"
+                aria-label="Search pages"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-space-600/50 border border-space-500/50 text-ink-muted text-sm hover:border-electric-300 hover:text-ink transition-all duration-200"
               >
                 <Search size={14} />
                 <span className="hidden xl:block">Search...</span>
-                <kbd className="hidden xl:flex items-center gap-1 text-[10px] bg-space-500/60 px-1.5 py-0.5 rounded font-mono">
+                <kbd className="hidden xl:flex items-center gap-1 text-xs bg-space-600 px-1.5 py-0.5 rounded-md">
                   <Command size={9} /> K
                 </kbd>
               </button>
@@ -275,15 +261,16 @@ export const Navbar: React.FC = () => {
                     <LayoutDashboard size={15} />
                     Dashboard
                     {unreadCount > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] bg-gold-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 shadow-md animate-pulse">
+                      <span aria-label={`${unreadCount} unread announcements`} className="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] bg-gold-500 text-white text-xs font-bold rounded-full flex items-center justify-center px-1 shadow-md">
                         {unreadCount > 9 ? '9+' : unreadCount}
                       </span>
                     )}
                   </Link>
                   <button
                     onClick={() => { logout(); navigate('/'); }}
-                    className="p-2 text-ink-muted hover:text-ink hover:bg-space-600/50 rounded-lg transition-all"
+                    className="p-2.5 text-ink-muted hover:text-ink hover:bg-space-600/50 rounded-full transition-all"
                     title="Sign out"
+                    aria-label="Sign out"
                   >
                     <LogOut size={17} />
                   </button>
@@ -309,20 +296,14 @@ export const Navbar: React.FC = () => {
 
             {/* ── Mobile controls ── */}
             <div className="flex items-center gap-1 lg:hidden">
-              <button
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-                className="p-2 text-ink-dim hover:text-ink"
-              >
-                {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
-              </button>
-              <button onClick={() => setSearchOpen(true)} className="p-2 text-ink-dim hover:text-ink">
+              <button onClick={() => setSearchOpen(true)} aria-label="Search pages" className="p-2.5 rounded-full text-ink-dim hover:text-ink hover:bg-space-600/50">
                 <Search size={20} />
               </button>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-2 rounded-lg text-ink-dim hover:text-ink hover:bg-space-600/50"
-                aria-label="Menu"
+                className="p-2.5 rounded-full text-ink-dim hover:text-ink hover:bg-space-600/50"
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileOpen}
               >
                 {mobileOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -336,10 +317,10 @@ export const Navbar: React.FC = () => {
         {mobileOpen && (
           <>
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/70 z-40 lg:hidden"
+              initial={{}}
+              animate={{}}
+              exit={{}}
+              className="fixed inset-0 bg-black/60 z-40 lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
@@ -348,7 +329,7 @@ export const Navbar: React.FC = () => {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
               className="fixed top-0 right-0 bottom-0 w-80 z-50 lg:hidden flex flex-col"
-              style={{ background: 'var(--c-surface)', borderLeft: '2px solid var(--c-border)' }}
+              style={{ background: 'var(--c-card)', boxShadow: 'var(--shadow-card-hover)' }}
             >
               {/* Mobile nav header */}
               <div className="flex items-center justify-between p-5 border-b border-space-500/50">
@@ -356,9 +337,9 @@ export const Navbar: React.FC = () => {
                   <div className="brand-mark w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--accent)' }}>
                     <Cpu size={16} />
                   </div>
-                  <span className="font-bold text-ink" style={{ fontFamily: 'var(--font-body)' }}>LEHS TSA</span>
+                  <span className="font-heading font-semibold text-ink">LEHS TSA</span>
                 </div>
-                <button onClick={() => setMobileOpen(false)} className="p-1.5 rounded-lg hover:bg-space-600/50 text-ink-muted">
+                <button onClick={() => setMobileOpen(false)} aria-label="Close menu" className="p-2 rounded-full hover:bg-space-600/50 text-ink-muted">
                   <X size={20} />
                 </button>
               </div>
@@ -367,7 +348,7 @@ export const Navbar: React.FC = () => {
               <div className="flex-1 overflow-y-auto p-4 space-y-6">
                 {NAV_GROUPS.map(group => (
                   <div key={group.label}>
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-ink-muted mb-2 px-2">
+                    <div className="text-xs font-semibold uppercase tracking-widest text-ink-muted mb-2 px-2">
                       {group.label}
                     </div>
                     <div className="space-y-1">
@@ -402,7 +383,7 @@ export const Navbar: React.FC = () => {
                       className="relative btn-primary w-full justify-center text-sm py-2.5">
                       <LayoutDashboard size={16} /> Dashboard
                       {unreadCount > 0 && (
-                        <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] bg-gold-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 shadow-md">
+                        <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] bg-gold-500 text-white text-xs font-bold rounded-full flex items-center justify-center px-1 shadow-md">
                           {unreadCount > 9 ? '9+' : unreadCount}
                         </span>
                       )}
@@ -434,19 +415,21 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {searchOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-start justify-center pt-20 px-4 bg-black/75"
+            initial={{}}
+            animate={{}}
+            exit={{}}
+            className="fixed inset-0 z-[100] flex items-start justify-center pt-20 px-4 bg-black/60"
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              initial={{ y: -20, scale: 0.95 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: -20, scale: 0.95 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
               className="w-full max-w-xl rounded-2xl overflow-hidden shadow-modal"
-              style={{ background: 'var(--c-surface)', border: '2px solid var(--c-border)' }}
+              style={{ background: 'var(--c-card)' }}
+              role="dialog"
+              aria-label="Search pages"
               onClick={e => e.stopPropagation()}
             >
               {/* Search input */}
@@ -458,9 +441,10 @@ export const Navbar: React.FC = () => {
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search pages..."
-                  className="flex-1 bg-transparent text-ink placeholder-ink-muted text-base outline-none"
+                  aria-label="Search pages"
+                  className="flex-1 bg-space-800 text-ink placeholder-ink-muted text-base outline-none"
                 />
-                <kbd className="text-[11px] text-ink-muted bg-space-700/50 px-2 py-1 rounded font-mono border border-space-500/50">
+                <kbd className="text-xs text-ink-muted bg-space-600 px-2 py-1 rounded-md">
                   ESC
                 </kbd>
               </div>
@@ -483,7 +467,7 @@ export const Navbar: React.FC = () => {
                         <div className="text-sm font-medium text-ink">{link.name}</div>
                         <div className="text-xs text-ink-muted">{link.desc}</div>
                       </div>
-                      <ArrowRight size={14} className="ml-auto text-ink-ghost opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <ArrowRight size={14} className="ml-auto text-ink-ghost opacity-0 group-hover:opacity-100" />
                     </Link>
                   );
                 }) : (
@@ -493,9 +477,9 @@ export const Navbar: React.FC = () => {
                 )}
               </div>
 
-              <div className="p-3 border-t border-space-500/50 flex items-center justify-between text-[11px] text-ink-muted">
-                <span>Navigate with arrow keys</span>
-                <span>Cmd+K to close</span>
+              <div className="p-3 border-t border-space-500/50 flex items-center justify-between text-xs text-ink-muted">
+                <span>Press Tab to move between results</span>
+                <span>Esc to close</span>
               </div>
             </motion.div>
           </motion.div>
@@ -534,7 +518,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="footer-root relative z-[1] bg-space-950 border-t border-space-500/40 pt-16 pb-8 mt-auto">
+    <footer className="footer-root relative z-[1] pt-16 pb-8 mt-auto" style={{ background: 'var(--c-surface)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Main grid */}
@@ -547,25 +531,25 @@ export const Footer: React.FC = () => {
                 <Cpu size={18} />
               </div>
               <div>
-                <div className="font-bold text-ink text-sm" style={{ fontFamily: 'var(--font-body)' }}>LEHS TSA</div>
-                <div className="text-[10px] tracking-wide uppercase mt-0.5 text-ink-muted" style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>Little Elm High School</div>
+                <div className="font-heading font-semibold text-ink text-base">LEHS TSA</div>
+                <div className="text-xs tracking-wider uppercase mt-1 text-ink-muted font-semibold">Little Elm High School</div>
               </div>
             </div>
-            <p className="text-ink-dim text-sm leading-relaxed mb-6 max-w-xs">
-              Empowering the next generation of tech leaders through competition, collaboration, and innovation.
+            <p className="text-ink-dim text-base leading-relaxed mb-6 max-w-xs">
+              A student-run Technology Student Association chapter at Little Elm High School.
             </p>
 
             {/* Social */}
             <div className="flex gap-3">
               {siteSettings.instagramLink && (
-                <a href={siteSettings.instagramLink} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-space-700 border border-space-500/50 flex items-center justify-center text-ink-muted hover:text-electric-500 hover:border-electric-300 transition-all duration-200">
+                <a href={siteSettings.instagramLink} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"
+                  className="w-11 h-11 rounded-full bg-space-700 border border-space-500/50 flex items-center justify-center text-ink-muted hover:text-electric-500 hover:border-electric-300 transition-all duration-200">
                   <Instagram size={16} />
                 </a>
               )}
               {siteSettings.twitterLink && (
-                <a href={siteSettings.twitterLink} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-space-700 border border-space-500/50 flex items-center justify-center text-ink-muted hover:text-electric-500 hover:border-electric-300 transition-all duration-200">
+                <a href={siteSettings.twitterLink} target="_blank" rel="noopener noreferrer" aria-label="Twitter (opens in a new tab)"
+                  className="w-11 h-11 rounded-full bg-space-700 border border-space-500/50 flex items-center justify-center text-ink-muted hover:text-electric-500 hover:border-electric-300 transition-all duration-200">
                   <Twitter size={16} />
                 </a>
               )}
@@ -575,7 +559,7 @@ export const Footer: React.FC = () => {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([heading, links]) => (
             <div key={heading}>
-              <h3 className="text-xs font-bold uppercase tracking-widest text-ink-muted mb-4">{heading}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-muted mb-4" style={{ fontFamily: 'var(--font-body)' }}>{heading}</h3>
               <ul className="space-y-2.5">
                 {links.map(link => (
                   <li key={link.name}>
@@ -586,7 +570,8 @@ export const Footer: React.FC = () => {
                         className="text-sm text-ink-dim hover:text-ink flex items-center gap-1 group transition-colors"
                       >
                         {link.name}
-                        <ExternalLink size={10} className="opacity-0 group-hover:opacity-50 transition-opacity" />
+                        <ExternalLink size={12} aria-hidden="true" />
+                        <span className="sr-only">(opens in a new tab)</span>
                       </a>
                     ) : (
                       <Link
@@ -604,7 +589,7 @@ export const Footer: React.FC = () => {
 
           {/* Contact info */}
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-ink-muted mb-4">Contact</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-muted mb-4" style={{ fontFamily: 'var(--font-body)' }}>Contact</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-ink-dim">
                 <MapPin size={14} className="text-electric-500 mt-0.5 flex-shrink-0" />
@@ -622,13 +607,13 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="divider mb-8" />
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-[12px] text-ink-muted">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-ink-muted">
           <p>© 2026-2027 Little Elm High School TSA. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/privacy-policy" className="hover:text-ink transition-colors">
               Privacy Policy
             </Link>
-            <p className="font-mono">Built by LEHS TSA Webmaster Team</p>
+            <p>Built by the LEHS TSA webmaster team</p>
           </div>
         </div>
       </div>

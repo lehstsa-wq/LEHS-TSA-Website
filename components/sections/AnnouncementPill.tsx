@@ -30,13 +30,13 @@ export const AnnouncementPill: React.FC<AnnouncementPillProps> = ({
       boxShadow: 'var(--shadow-card)',
     }}
   >
-    <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide" style={{ color: 'var(--c-red)' }}>
-      <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: 'var(--c-red)' }} />
+    <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--cta)' }}>
+      <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: 'var(--cta)' }} />
       {label}
     </span>
-    <span aria-hidden="true" style={{ color: 'var(--c-hairline)' }}>|</span>
+    <span aria-hidden="true" style={{ color: 'var(--c-border-muted)' }}>|</span>
     <span className="text-sm text-ink-dim">{text}</span>
-    <span className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: 'var(--c-blue-bright)' }}>
+    <span className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: 'var(--accent)' }}>
       {cta}
       <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
     </span>

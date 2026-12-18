@@ -31,17 +31,17 @@ const Contact: React.FC = () => {
 
   return (
     <div>
-      <SEO title="Contact" description="Get in touch with the Little Elm TSA chapter. We're happy to answer any questions." />
+      <SEO title="Contact" description="Questions about Little Elm TSA? Send us a message and an officer will reply." />
 
       {/* Hero */}
       <section className="relative py-6 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={{ y: 30 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
             <SectionHeader
               as="h1"
               eyebrow="Contact"
-              title="Get in Touch"
-              dek="Questions about membership, events, or competitions? We're here to help. Reach out through the form or find us on social media."
+              title="Get in touch"
+              dek="Have a question about joining, events, or competitions? Send us a message and an officer will get back to you."
             />
           </motion.div>
         </div>
@@ -53,7 +53,7 @@ const Contact: React.FC = () => {
 
           {/* Left: info */}
           <div>
-            <h2 className="text-2xl font-bold text-ink mb-6">Chapter Information</h2>
+            <h2 className="section-title mb-6">Where to find us</h2>
             <div className="space-y-6">
 
               <div className="card flex items-start gap-4">
@@ -91,7 +91,7 @@ const Contact: React.FC = () => {
               </div>
 
               <div className="card">
-                <div className="font-semibold text-ink mb-4">Follow Us</div>
+                <div className="font-semibold text-ink mb-4">Follow us</div>
                 <div className="flex gap-3">
                   {siteSettings.instagramLink && (
                     <a href={siteSettings.instagramLink} target="_blank" rel="noopener noreferrer"
@@ -107,39 +107,23 @@ const Contact: React.FC = () => {
                   )}
                 </div>
               </div>
-
-              <div className="card">
-                <div className="font-semibold text-ink mb-3">TSA National Links</div>
-                <div className="space-y-2">
-                  {[
-                    { name: 'TSA National', url: 'https://tsaweb.org/' },
-                    { name: 'Texas TSA',    url: 'https://www.texastsa.org/' },
-                  ].map(link => (
-                    <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer"
-                      className="flex items-center justify-between py-2 text-sm text-ink-dim hover:text-electric-500 transition-colors group">
-                      {link.name}
-                      <ExternalLink size={13} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
 
           {/* Right: form */}
           <div>
-            <h2 className="text-2xl font-bold text-ink mb-3">Send a Message</h2>
+            <h2 className="section-title mb-3">Send a message</h2>
             <p className="text-sm text-ink-dim mb-6">
-              An officer replies within two school days. Messages sent over a weekend or a break are answered on the next school day.
+              An officer will reply within two school days, not counting weekends and breaks.
             </p>
 
             {status === 'done' ? (
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+              <motion.div initial={{ y: 20 }} animate={{ y: 0 }}
                 className="card text-center py-6">
                 <CheckCircle2 size={48} className="text-electric-400 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-ink mb-2">Message Sent!</h3>
-                <p className="text-ink-dim text-sm">We'll get back to you as soon as possible.</p>
-                <button onClick={() => setStatus('idle')} className="btn-secondary mt-6 text-sm">Send Another</button>
+                <h3 className="text-xl font-bold text-ink mb-2">Thanks, your message is on its way</h3>
+                <p className="text-ink-dim text-sm">An officer will reply within two school days.</p>
+                <button onClick={() => setStatus('idle')} className="btn-secondary mt-6 text-sm">Send another message</button>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -147,7 +131,7 @@ const Contact: React.FC = () => {
                   <div>
                     <label className="text-xs text-ink-muted font-semibold uppercase tracking-wide block mb-1.5">Name *</label>
                     <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                      placeholder="Your full name" required
+                      placeholder="First and last name" required
                       className="w-full bg-space-700/50 border border-space-500/60 rounded-xl px-4 py-3 text-sm text-ink placeholder-ink-muted focus:border-electric-500 focus:outline-none focus:ring-1 focus:ring-electric-500/30 transition-all" />
                   </div>
                   <div>
@@ -162,12 +146,12 @@ const Contact: React.FC = () => {
                   <label className="text-xs text-ink-muted font-semibold uppercase tracking-wide block mb-1.5">Subject</label>
                   <select value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
                     className="w-full bg-space-700/50 border border-space-500/60 rounded-xl px-4 py-3 text-sm text-ink focus:border-electric-500 focus:outline-none focus:ring-1 focus:ring-electric-500/30 transition-all">
-                    <option value="">Select a topic</option>
-                    <option value="Membership">Membership Question</option>
-                    <option value="Competitions">Competition Info</option>
-                    <option value="Events">Events & Meetings</option>
-                    <option value="General Inquiry">General Inquiry</option>
-                    <option value="Website Bug">Website Bug Report</option>
+                    <option value="">Choose a topic</option>
+                    <option value="Membership">Joining the chapter</option>
+                    <option value="Competitions">Competitions</option>
+                    <option value="Events">Events and meetings</option>
+                    <option value="General Inquiry">Something else</option>
+                    <option value="Website Bug">A problem with the website</option>
                   </select>
                 </div>
 
@@ -175,7 +159,7 @@ const Contact: React.FC = () => {
                   <label className="text-xs text-ink-muted font-semibold uppercase tracking-wide block mb-1.5">Message *</label>
                   <textarea
                     value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                    placeholder="Tell us what's on your mind..." required rows={6}
+                    placeholder="What would you like to ask?" required rows={6}
                     className="w-full bg-space-700/50 border border-space-500/60 rounded-xl px-4 py-3 text-sm text-ink placeholder-ink-muted focus:border-electric-500 focus:outline-none focus:ring-1 focus:ring-electric-500/30 transition-all resize-none"
                   />
                 </div>
@@ -190,13 +174,10 @@ const Contact: React.FC = () => {
                   {status === 'loading' ? (
                     <span className="flex items-center gap-2"><span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" /> Sending...</span>
                   ) : (
-                    <><Send size={16} /> Send Message</>
+                    <><Send size={16} aria-hidden="true" /> Send message</>
                   )}
                 </button>
 
-                <p className="text-xs text-ink-muted text-center">
-                  Or email us directly at <a href="mailto:lehstsa@gmail.com" className="text-electric-500 hover:text-electric-400 transition-colors">lehstsa@gmail.com</a>
-                </p>
               </form>
             )}
           </div>
@@ -206,10 +187,10 @@ const Contact: React.FC = () => {
       {/* Find us */}
       <section style={{ paddingBottom: 'var(--section-py)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="section-h2 text-2xl md:text-3xl mb-6 text-center">Find us</h2>
+          <h2 className="section-title mb-6 text-center">On the map</h2>
           <div
             className="overflow-hidden"
-            style={{ borderRadius: 'var(--card-radius)', border: '2px solid var(--c-hairline)' }}
+            style={{ borderRadius: 'var(--card-radius)', border: '1px solid var(--c-border-muted)' }}
           >
             <iframe
               title="Map showing Little Elm High School"

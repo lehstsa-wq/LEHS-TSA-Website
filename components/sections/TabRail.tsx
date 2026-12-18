@@ -1,4 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 export interface TabItem {
   label: string;
@@ -7,10 +9,10 @@ export interface TabItem {
   image: string;
   /** Alt text for that photo. */
   imageAlt: string;
-  /** Accent color for the panel's top rule and link. */
+  /** Accent color for the panel's top rule. */
   accent: string;
-  /** Rendered beneath the illustration when this tab is active. */
-  panel: React.ReactNode;
+  /** Page the panel's "Learn more" link opens. */
+  href: string;
 }
 
 interface TabRailProps {
@@ -58,7 +60,7 @@ export const TabRail: React.FC<TabRailProps> = ({ items, className = '' }) => {
   };
 
   return (
-    <div className={`grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] ${className}`}>
+    <div className={`grid gap-6 lg:items-start lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] ${className}`}>
       <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-2">
         {items.map((item, i) => {
           const selected = i === active;
@@ -74,17 +76,17 @@ export const TabRail: React.FC<TabRailProps> = ({ items, className = '' }) => {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(i)}
               onKeyDown={e => handleKeyDown(e, i)}
-              className="text-left transition-all duration-300"
+              className="text-left transition-colors duration-300"
               style={{
                 borderRadius: 'var(--card-radius)',
-                padding: '1rem 1.25rem',
+                padding: '0.875rem 1.25rem',
                 background: selected ? 'var(--c-card)' : 'transparent',
-                border: `2px solid ${selected ? 'var(--c-blue)' : 'var(--c-hairline)'}`,
+                border: `1px solid ${selected ? 'var(--accent)' : 'var(--c-border-muted)'}`,
                 boxShadow: selected ? 'var(--shadow-card)' : 'none',
               }}
             >
               <span className="block font-bold text-ink">{item.label}</span>
-              <span className="block text-sm text-ink-dim mt-1 leading-relaxed">
+              <span className="block text-base text-ink-dim mt-1 leading-relaxed">
                 {item.description}
               </span>
             </button>
@@ -112,11 +114,8 @@ export const TabRail: React.FC<TabRailProps> = ({ items, className = '' }) => {
             className="absolute inset-x-0 top-0 h-1 z-10"
             style={{ background: item.accent }}
           />
-          {/* The photo takes whatever height the tab column leaves over, so the
-              panel never ends in a band of empty card. Crop is biased upward:
-              these are photographs of people, and a centred crop on the taller
-              ones cut their faces off. */}
-          <div className="flex-1 overflow-hidden" style={{ minHeight: '18rem' }}>
+          {/* Fixed 4:3 photo; the crop is biased upward so faces stay in frame. */}
+          <div className="overflow-hidden" style={{ aspectRatio: '4 / 3' }}>
             <img
               src={item.image}
               alt={item.imageAlt}
@@ -125,7 +124,11 @@ export const TabRail: React.FC<TabRailProps> = ({ items, className = '' }) => {
               decoding="async"
             />
           </div>
-          <div className="shrink-0" style={{ padding: 'var(--card-pad)' }}>{item.panel}</div>
+          <div className="shrink-0" style={{ padding: 'var(--card-pad)' }}>
+            <Link to={item.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-500 hover:text-electric-600 transition-colors">
+              Learn more about {item.label.toLowerCase()} <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       ))}
     </div>

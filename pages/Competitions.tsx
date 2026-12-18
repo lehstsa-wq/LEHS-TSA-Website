@@ -49,7 +49,7 @@ const TEAMS_COMPONENTS = [
   {
     id: 'design-build',
     title: 'Design / Build',
-    description: 'Teams design and construct a physical solution to an engineering challenge based on the annual theme. Judged on creativity, functionality, and engineering principles.',
+    description: 'Your team designs and builds a working solution to this year\'s challenge. Judges look at creativity, how well it works, and the engineering behind it.',
     icon: Hammer,
     color: 'var(--cta)',
     bg: tint('var(--cta)', 25),
@@ -57,7 +57,7 @@ const TEAMS_COMPONENTS = [
   {
     id: 'multiple-choice',
     title: 'Multiple Choice',
-    description: 'An individual written exam covering engineering aptitude, mathematics, and science concepts relevant to the annual theme.',
+    description: 'A written test on engineering, math, and science, all tied to this year\'s theme.',
     icon: FileText,
     color: 'var(--accent)',
     bg: tint('var(--accent)', 25),
@@ -65,7 +65,7 @@ const TEAMS_COMPONENTS = [
   {
     id: 'math-modeling',
     title: 'Mathematical Modeling',
-    description: 'Teams apply mathematical and scientific reasoning to model and solve an open-ended engineering problem tied to the year\'s theme.',
+    description: 'Your team uses math and science to model and solve an open-ended problem.',
     icon: Layers,
     color: 'var(--accent)',
     bg: tint('var(--accent)', 25),
@@ -73,7 +73,7 @@ const TEAMS_COMPONENTS = [
   {
     id: 'essay',
     title: 'Essay',
-    description: 'A written response analyzing a real-world engineering issue connected to the annual theme, evaluated on depth of understanding and communication.',
+    description: 'A written response about a real engineering issue. Judges look at how well you understand it and explain it.',
     icon: PenTool,
     color: 'var(--accent)',
     bg: tint('var(--accent)', 25),
@@ -175,7 +175,7 @@ const Competitions: React.FC = () => {
         setSelectedEvent(null);
       }, 500);
     } catch (err) {
-      showToast('Failed to submit interest. Please try again.', 'error');
+      showToast("We couldn't save that. Please try again.", 'error');
       console.error(err);
       setIsSubmitting(false);
     }
@@ -189,7 +189,7 @@ const Competitions: React.FC = () => {
       showToast('Interest withdrawn.', 'success');
       setSelectedEvent(null);
     } catch {
-      showToast('Failed to withdraw. Please try again.', 'error');
+      showToast("We couldn't remove that. Please try again.", 'error');
     } finally {
       setIsWithdrawing(false);
     }
@@ -219,100 +219,44 @@ const Competitions: React.FC = () => {
       {/* ════════════════════════════════════════
           HERO
       ════════════════════════════════════════ */}
-      <section className="relative py-20 overflow-hidden">
+      <section className="py-8 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="section-eyebrow justify-center">
+            <span aria-hidden="true" className="section-eyebrow__flank">◆</span>
+            2026-2027 season
+            <span aria-hidden="true" className="section-eyebrow__flank">◆</span>
+          </p>
+          <h1 className="hero-title mb-5 text-balance">Find your event</h1>
+          <p className="section-dek mx-auto mb-8">
+            TSA has {TOTAL_COMPETITIONS} events in {COMPETITION_CATEGORIES} categories this year. Browse them
+            below, open one to read the rules, and let us know which ones you'd like to try.
+          </p>
 
-        {/* Orbs */}
-
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-center"
-          >
-            <p className="section-eyebrow justify-center">
-              <span aria-hidden="true" className="section-eyebrow__flank">◆</span>
-              2026-2027 Season
-              <span aria-hidden="true" className="section-eyebrow__flank">◆</span>
-            </p>
-
-            <h1 className="hero-title mb-6 text-balance">
-              Compete.{' '}
-              <span style={{ color: 'var(--accent)' }}>Build.</span>
-              <br />
-              <span style={{ color: 'var(--cta)' }}>Win.</span>
-            </h1>
-
-            <p className="section-dek mx-auto mb-7">
-              {TOTAL_COMPETITIONS} official TSA events spanning engineering, coding, design, and
-              leadership. Find your event, join a team, and make it to nationals!
-            </p>
-
-            {/* Quick-stat chips */}
-            <div className="flex flex-wrap gap-3 mb-7 justify-center">
-              {[
-                { val: String(TOTAL_COMPETITIONS),        label: 'Total Events',        color: 'var(--accent)' },
-                { val: String(COMPETITION_CATEGORIES),    label: 'Categories',          color: 'var(--cta)' },
-                { val: String(NQE_COMPETITIONS),          label: 'National Qualifying',  color: 'var(--cta)' },
-                { val: String(UTE_COMPETITIONS),          label: 'Texas-Only (UTE)',     color: 'var(--accent)' },
-              ].map((chip, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
-                  className="bg-space-800 border border-space-500/60 rounded-2xl px-5 py-3 flex items-center gap-3"
-                >
-                  <span className="text-2xl font-black" style={{ color: chip.color }}>{chip.val}</span>
-                  <span className="text-xs text-ink-muted font-medium leading-tight">{chip.label}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* NQE / UTE info cards */}
-            <div className="grid sm:grid-cols-2 gap-4 max-w-2xl">
-              <div className="bg-space-800 border-l-4 border-electric-500 rounded-2xl p-5 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-electric-500/20 text-electric-400 flex items-center justify-center flex-shrink-0">
-                  <ChevronRight size={18} />
-                </div>
-                <div>
-                  <div className="font-bold text-ink text-sm mb-1">NQE: National Qualifying</div>
-                  <p className="text-xs text-ink-dim leading-relaxed">
-                    Winners advance from state to the National TSA Conference.
-                  </p>
-                </div>
+          {/* The two event types, with their counts */}
+          <div className="grid sm:grid-cols-2 gap-4 text-left">
+            <div className="card flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-electric-100 text-electric-500 flex items-center justify-center flex-shrink-0">
+                <ChevronRight size={18} aria-hidden="true" />
               </div>
-              <div className="bg-space-800 border-l-4 border-electric-500 rounded-2xl p-5 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-electric-500/20 text-electric-400 flex items-center justify-center flex-shrink-0">
-                  <MapPin size={18} />
-                </div>
-                <div>
-                  <div className="font-bold text-ink text-sm mb-1">UTE: Unique to Texas</div>
-                  <p className="text-xs text-ink-dim leading-relaxed">
-                    Texas-only events aligned with CTE programs.
-                  </p>
-                </div>
+              <div>
+                <div className="font-bold text-ink mb-1">{NQE_COMPETITIONS} national events (NQE)</div>
+                <p className="text-base text-ink-dim leading-relaxed">Place at state and you can go on to the national conference.</p>
               </div>
             </div>
-          </motion.div>
+            <div className="card flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-electric-100 text-electric-500 flex items-center justify-center flex-shrink-0">
+                <MapPin size={18} aria-hidden="true" />
+              </div>
+              <div>
+                <div className="font-bold text-ink mb-1">{UTE_COMPETITIONS} Texas events (UTE)</div>
+                <p className="text-base text-ink-dim leading-relaxed">Held only in Texas, and tied to CTE classes.</p>
+              </div>
+            </div>
+          </div>
+          <p className="text-sm text-ink-muted mt-5">
+            This list follows the current national TSA event guide and the Texas UTE list.
+          </p>
         </div>
-
-        {/* Alert banner */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-gold-500/30 bg-gold-500/10 text-gold-400 text-sm"
-          >
-            <AlertTriangle size={15} className="flex-shrink-0" />
-            <span>
-              <strong className="text-gold-300">2026-2027 Update:</strong>{' '}
-              Events reflect the current National TSA High School Competitive Events Summary and Texas UTE list.
-            </span>
-          </motion.div>
-        </div>
-
       </section>
 
       {/* ════════════════════════════════════════
@@ -418,8 +362,8 @@ const Competitions: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 mb-7">
         {filteredCompetitions.length === 0 ? (
           <div className="text-center py-8 text-ink-muted">
-              <p className="text-lg font-medium mb-1">No events found</p>
-            <p className="text-sm">Try adjusting your filters or search term.</p>
+              <p className="text-lg font-medium mb-1">No events match</p>
+            <p className="text-sm">Try a different search or clear the filters.</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -428,8 +372,8 @@ const Competitions: React.FC = () => {
               return (
                 <motion.div
                   key={comp.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 28 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: Math.min(i * 0.035, 0.35) }}
                   onClick={() => setSelectedEvent(comp)}
@@ -458,7 +402,7 @@ const Competitions: React.FC = () => {
                     {/* Category + UTE badges */}
                     <div className="absolute top-3 left-3 flex items-center gap-2">
                       <span
-                        className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border"
+                        className="text-xs font-bold uppercase px-2.5 py-1 rounded-lg border"
                         style={{
                           background: 'var(--c-bg)',
                           color: catMeta.color,
@@ -468,7 +412,7 @@ const Competitions: React.FC = () => {
                         {catMeta.label}
                       </span>
                       {comp.title.includes('(UTE)') && (
-                        <span className="badge badge-blue text-[10px] flex items-center gap-1">
+                        <span className="badge badge-blue text-xs flex items-center gap-1">
                           <MapPin size={8} /> TX Only
                         </span>
                       )}
@@ -487,7 +431,7 @@ const Competitions: React.FC = () => {
 
                   {/* Card body */}
                   <div className="p-5 flex flex-col flex-1">
-                    <p className="text-sm text-ink-dim leading-relaxed line-clamp-3 flex-1 mb-4">
+                    <p className="text-base text-ink-dim leading-relaxed line-clamp-3 flex-1 mb-4">
                       {comp.description}
                     </p>
 
@@ -531,15 +475,15 @@ const Competitions: React.FC = () => {
 
           {/* Section header */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 24 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="mb-7"
           >
-            <div className="section-label inline-flex mb-4">TSA TEAMS Program</div>
+            <div className="section-label mb-2">Team event</div>
             <div className="flex flex-wrap items-end gap-4 mb-5">
-              <h2 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
+              <h2 className="text-4xl sm:text-4xl font-semibold tracking-tight leading-tight">
                 <span style={{ color: 'var(--accent)' }}>TEAMS</span>
               </h2>
               <span className="text-ink-muted text-base font-medium mb-1 leading-snug">
@@ -547,36 +491,36 @@ const Competitions: React.FC = () => {
               </span>
             </div>
             <p className="text-ink-dim text-lg max-w-2xl leading-relaxed mb-6">
-              A nationally recognized TSA competition where teams of 4 to 6 students tackle real-world engineering challenges using math and science. Winners advance from state to the National TSA Conference.
+              A team event where 4 to 6 students solve engineering problems with math and science. Teams that place at state go on to nationals.
             </p>
 
             {/* Theme + size chips */}
             <div className="flex flex-wrap gap-3">
               <div className="bg-space-800 border border-gold-500/30 rounded-2xl px-5 py-3">
-                <div className="text-[10px] text-ink-muted font-bold uppercase tracking-widest">2026-2027 Theme</div>
-                <div className="text-sm font-black text-gold-300">Engineering a Smarter World</div>
+                <div className="text-xs text-ink-muted font-bold uppercase tracking-widest">2026-2027 Theme</div>
+                <div className="text-sm font-bold text-gold-300">Engineering a Smarter World</div>
               </div>
               <div className="bg-space-800 border border-electric-500/30 rounded-2xl px-5 py-3">
-                <div className="text-[10px] text-ink-muted font-bold uppercase tracking-widest">Team Size</div>
-                <div className="text-sm font-black text-ink">4 to 6 Members</div>
+                <div className="text-xs text-ink-muted font-bold uppercase tracking-widest">Team Size</div>
+                <div className="text-sm font-bold text-ink">4 to 6 Members</div>
               </div>
               <div className="bg-space-800 border border-electric-500/30 rounded-2xl px-5 py-3">
-                <div className="text-[10px] text-ink-muted font-bold uppercase tracking-widest">Advancement</div>
-                <div className="text-sm font-black text-ink">State to Nationals</div>
+                <div className="text-xs text-ink-muted font-bold uppercase tracking-widest">Advancement</div>
+                <div className="text-sm font-bold text-ink">State to Nationals</div>
               </div>
             </div>
           </motion.div>
 
           {/* Four components */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mb-6"
           >
             <h3 className="text-xs font-bold text-ink-muted uppercase tracking-widest mb-6 flex items-center gap-2">
-              <ChevronRight size={12} /> Four Competition Components
+              <ChevronRight size={12} aria-hidden="true" /> The four parts
             </h3>
           </motion.div>
 
@@ -586,8 +530,8 @@ const Competitions: React.FC = () => {
               return (
                 <motion.div
                   key={comp.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 24 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
                   className="bg-space-800 border border-space-500/60 rounded-2xl p-6 flex flex-col gap-4 border border-space-500/50 hover:border-space-400/70 transition-all duration-300"
@@ -599,11 +543,11 @@ const Competitions: React.FC = () => {
                     <Icon size={20} />
                   </div>
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: comp.color }}>
+                    <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: comp.color }}>
                       Component {i + 1}
                     </div>
-                    <h4 className="font-black text-ink text-base leading-snug mb-2">{comp.title}</h4>
-                    <p className="text-sm text-ink-dim leading-relaxed">{comp.description}</p>
+                    <h4 className="font-semibold text-ink text-base leading-snug mb-2">{comp.title}</h4>
+                    <p className="text-base text-ink-dim leading-relaxed">{comp.description}</p>
                   </div>
                 </motion.div>
               );
@@ -613,8 +557,8 @@ const Competitions: React.FC = () => {
           {/* TEAMS resource links (admin-managed) */}
           {(competitionLinks['teams'] ?? []).length > 0 && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 }}
               className="bg-space-800 border border-electric-500/25 rounded-2xl p-6 mb-5"
@@ -632,8 +576,8 @@ const Competitions: React.FC = () => {
 
           {/* CTA / info banner */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="bg-space-800 border border-electric-500/25 rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6"
@@ -642,9 +586,9 @@ const Competitions: React.FC = () => {
               <UserCheck size={26} />
             </div>
             <div className="flex-1">
-              <h4 className="font-black text-ink text-lg mb-1">Interested in TEAMS?</h4>
-              <p className="text-sm text-ink-dim leading-relaxed">
-                TEAMS is open to all LEHS TSA members. Teams of 2 to 4 compete together across all four components. Talk to an officer to get placed on a team or form your own.
+              <h4 className="font-semibold text-ink text-lg mb-1">Interested in TEAMS?</h4>
+              <p className="text-base text-ink-dim leading-relaxed">
+                Any member can do TEAMS. Talk to an officer to join a team, or bring your own group.
               </p>
             </div>
             <a
@@ -653,7 +597,8 @@ const Competitions: React.FC = () => {
               rel="noopener noreferrer"
               className="btn-secondary shrink-0 flex items-center gap-2 text-sm"
             >
-              Learn More
+              TEAMS on tsaweb.org
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
           </motion.div>
 
@@ -667,17 +612,17 @@ const Competitions: React.FC = () => {
         <AnimatePresence>
           <motion.div
             key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{}}
+            animate={{}}
+            exit={{}}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75"
             onClick={e => { if (e.target === e.currentTarget) setSelectedEvent(null); }}
           >
             <motion.div
               key="modal"
-              initial={{ opacity: 0, scale: 0.94, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 24 }}
+              initial={{ scale: 0.94, y: 24 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.94, y: 24 }}
               transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
               className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-space-800 border border-space-500/60"
             >
@@ -700,16 +645,16 @@ const Competitions: React.FC = () => {
                 <div className="absolute bottom-0 left-0 right-0 p-8" style={{ background: 'var(--p-deep)' }}>
                   <div className="flex gap-2 mb-3 flex-wrap">
                     <span
-                      className="text-[10px] font-bold uppercase px-3 py-1 rounded-lg border"
+                      className="text-xs font-bold uppercase px-3 py-1 rounded-lg border"
                       style={{ background: 'var(--p-navy)', color: 'var(--p-smoke)', borderColor: 'var(--accent)' }}
                     >
                       {meta?.label}
                     </span>
                     {selectedEvent.title.includes('(UTE)') && (
-                      <span className="badge badge-blue text-[10px]">Texas UTE</span>
+                      <span className="badge badge-blue text-xs">Texas UTE</span>
                     )}
                   </div>
-                  <h2 className="text-4xl md:text-5xl leading-tight" style={{ color: 'var(--p-smoke)' }}>
+                  <h2 className="text-4xl md:text-4xl leading-tight" style={{ color: 'var(--p-smoke)' }}>
                     {selectedEvent.title}
                   </h2>
                 </div>
@@ -729,13 +674,13 @@ const Competitions: React.FC = () => {
                     className="mb-6 rounded-xl p-5"
                     style={{
                       background: 'var(--c-card)',
-                      border: '2px solid var(--c-amber)',
+                      border: '2px solid var(--alert)',
                     }}
                   >
-                    <h4 className="font-bold text-sm mb-2 flex items-center gap-2" style={{ color: 'var(--c-amber)' }}>
+                    <h4 className="font-bold text-sm mb-2 flex items-center gap-2" style={{ color: 'var(--alert)' }}>
                       <Sparkles size={14} /> 2026 to 2027 Theme
                     </h4>
-                    <p className="text-sm text-ink leading-relaxed">{selectedEvent.details.theme}</p>
+                    <p className="text-base text-ink leading-relaxed">{selectedEvent.details.theme}</p>
                   </div>
                 )}
 
@@ -745,11 +690,11 @@ const Competitions: React.FC = () => {
                     className="mb-6 rounded-xl p-4 flex items-start gap-3"
                     style={{
                       background: 'var(--c-card)',
-                      border: '2px solid var(--c-red)',
+                      border: '2px solid var(--cta)',
                     }}
                   >
-                    <AlertTriangle size={15} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--c-red)' }} />
-                    <p className="text-xs text-ink-dim leading-relaxed">
+                    <AlertTriangle size={15} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--cta)' }} />
+                    <p className="text-sm text-ink-dim leading-relaxed">
                       This event does not appear on the current national high school events chart.
                       Confirm with your advisor before planning for it.
                     </p>
@@ -767,13 +712,13 @@ const Competitions: React.FC = () => {
                     <h4 className="font-bold text-ink text-sm mb-3 flex items-center gap-2">
                       <Users size={14} className="text-electric-400" /> Eligibility
                     </h4>
-                    <p className="text-sm text-ink-dim leading-relaxed">{selectedEvent.details.eligibility}</p>
+                    <p className="text-base text-ink-dim leading-relaxed">{selectedEvent.details.eligibility}</p>
                   </div>
                   <div className="bg-space-800 border border-space-500/60 rounded-xl p-5">
                     <h4 className="font-bold text-ink text-sm mb-3 flex items-center gap-2">
                       <FileText size={14} className="text-electric-400" /> Procedure
                     </h4>
-                    <p className="text-sm text-ink-dim leading-relaxed">{selectedEvent.details.procedure}</p>
+                    <p className="text-base text-ink-dim leading-relaxed">{selectedEvent.details.procedure}</p>
                   </div>
                   <div className="bg-space-800 border border-space-500/60 rounded-xl p-5">
                     <h4 className="font-bold text-ink text-sm mb-3 flex items-center gap-2">
@@ -781,7 +726,7 @@ const Competitions: React.FC = () => {
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedEvent.details.careers?.map((career: string) => (
-                        <span key={career} className="badge badge-gold text-[10px]">{career}</span>
+                        <span key={career} className="badge badge-gold text-xs">{career}</span>
                       ))}
                     </div>
                   </div>
@@ -796,7 +741,7 @@ const Competitions: React.FC = () => {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-ink-muted italic">No resource link yet, check back soon.</p>
+                      <p className="text-xs text-ink-muted italic">No study materials yet. Check back soon.</p>
                     )}
                   </div>
                 </div>
@@ -811,7 +756,7 @@ const Competitions: React.FC = () => {
                       {selectedEvent.details.requirements.map((req: string) => (
                         <span
                           key={req}
-                          className="text-[11px] font-semibold px-3 py-1 rounded-lg border"
+                          className="text-xs font-semibold px-3 py-1 rounded-lg border"
                           style={{ background: meta?.bg, color: meta?.color, borderColor: tint(meta?.color ?? 'var(--accent)', 21) }}
                         >
                           {req}
@@ -826,8 +771,8 @@ const Competitions: React.FC = () => {
                   className="bg-space-800 border border-space-500/60 rounded-2xl p-6 border"
                   style={{ borderColor: tint(meta?.color ?? 'var(--accent)', 15) }}
                 >
-                  <h3 className="font-bold text-ink mb-1">Express Interest</h3>
-                  <p className="text-xs text-ink-muted mb-5">Let officers know you're interested, no commitment required.</p>
+                  <h3 className="font-bold text-ink mb-1">I'm interested</h3>
+                  <p className="text-sm text-ink-muted mb-5">Let the officers know. This doesn't sign you up for anything.</p>
 
                   {!user ? (
                     <p className="text-sm text-ink-muted">
@@ -840,8 +785,8 @@ const Competitions: React.FC = () => {
                       <div className="flex items-start gap-3 p-4 rounded-xl bg-brand-green/10 border border-brand-green/25">
                         <CheckCircle size={18} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--accent)' }} />
                         <div>
-                          <p className="text-sm font-semibold" style={{ color: 'var(--accent)' }}>You've already expressed interest!</p>
-                          <p className="text-xs text-ink-muted mt-0.5">Submitted {new Date(existingInterest.timestamp).toLocaleDateString()}. Officers can see your submission.</p>
+                          <p className="text-sm font-semibold" style={{ color: 'var(--accent)' }}>You've told us you're interested.</p>
+                          <p className="text-xs text-ink-muted mt-0.5">Submitted {new Date(existingInterest.timestamp).toLocaleDateString()}. The officers can see it.</p>
                         </div>
                       </div>
                       {existingInterest.skills.length > 0 && (

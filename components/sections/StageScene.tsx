@@ -108,7 +108,7 @@ export const StageScene: React.FC<StageSceneProps> = ({
         </span>
         <span className="block">
           <span className="block font-bold text-ink">{stage.title}</span>
-          <span className="block text-sm leading-relaxed text-ink-dim mt-1">{stage.body}</span>
+          <span className="block text-base leading-relaxed text-ink-dim mt-1">{stage.body}</span>
         </span>
       </>
     );
@@ -119,7 +119,7 @@ export const StageScene: React.FC<StageSceneProps> = ({
       borderRadius: 'var(--card-radius)',
       padding: '0.85rem 1.1rem',
       background: isActive ? 'var(--c-card)' : 'transparent',
-      border: `2px solid ${isActive ? stage.accent : 'transparent'}`,
+      border: `1px solid ${isActive ? stage.accent : 'transparent'}`,
     };
 
     // Static list under reduced motion; otherwise each step is selectable.
@@ -181,7 +181,7 @@ export const StageScene: React.FC<StageSceneProps> = ({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {header}
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 md:items-center">
+        <div className="mt-8 grid gap-8 md:grid-cols-2 md:items-center">
           <div>
             <ol className="space-y-2">
               {stages.map((s, i) => stageRow(s, i === active, i))}
@@ -197,7 +197,7 @@ export const StageScene: React.FC<StageSceneProps> = ({
                   className="h-1.5 rounded-full transition-all duration-500"
                   style={{
                     width: i === active ? '2rem' : '0.9rem',
-                    background: i === active ? s.accent : 'var(--c-hairline)',
+                    background: i === active ? s.accent : 'var(--c-border-muted)',
                   }}
                 />
               ))}

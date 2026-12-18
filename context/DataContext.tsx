@@ -431,7 +431,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // EDIT THE LINKS BELOW TO UPDATE THE BUTTONS ON THE JOIN PAGE
   const [siteSettings, setSiteSettings] = useState<SiteSettings>({
     id: 'global',
-    primaryColor: '#00205B', 
+    primaryColor: '#1B5E8C', 
     fontFamily: 'Inter',
     
     // LINK 1: Remind Class Join Link (e.g., https://www.remind.com/join/classcode)
@@ -449,8 +449,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     instagramLink: 'https://instagram.com/littleelmhighschooltsa',
     twitterLink: 'https://twitter.com/littleelmhighschooltsa',
     
-    nextEventTitle: 'State Competition',
-    nextEventDate: '2027-04-15T09:00:00.000Z',
+    nextEventTitle: 'Texas TSA State Conference',
+    nextEventDate: '2027-04-01T14:00:00.000Z',
     stats: {
       members: '50+',
       wins: '25+',

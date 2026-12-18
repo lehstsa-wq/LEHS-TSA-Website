@@ -34,8 +34,8 @@ const StudentUpdates: React.FC = () => {
       <div className="bg-space-900 border-b border-space-500/30 pt-24 pb-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <span className="bg-electric-500/10 text-electric-400 text-xs font-bold px-2 py-1 rounded mb-4 inline-block border border-electric-500/20">Members Only</span>
-            <h1 className="text-4xl font-bold text-ink mb-4">Student Updates</h1>
-            <p className="text-ink-muted text-lg">Internal announcements, deadlines, and news for TSA members.</p>
+            <h1 className="hero-title mb-4">Member updates</h1>
+            <p className="text-ink-muted text-lg">Announcements and deadlines just for members.</p>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ const StudentUpdates: React.FC = () => {
                     <div className="absolute top-0 left-0 w-1 h-full bg-electric-500 hidden group-hover:block duration-300"></div>
                     <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center gap-3">
-                            <span className={`text-[10px] font-bold px-2.5 py-1 rounded uppercase tracking-wide border ${
+                            <span className={`text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wide border ${
                                 update.type === 'Deadline' ? 'bg-gold-500/10 text-gold-400 border-gold-500/20' :
                                 update.type === 'Meeting' ? 'bg-electric-500/10 text-electric-400 border-electric-500/20' :
                                 update.type === 'Fundraiser' ? 'bg-electric-500/10 text-electric-400 border-electric-500/20' :
@@ -125,7 +125,7 @@ const StudentUpdates: React.FC = () => {
 
             {sortedUpdates.length === 0 && (
                 <div className="text-center py-12 border border-space-500/30 border-dashed rounded-xl">
-                    <p className="text-ink-muted">No updates found matching your filter.</p>
+                    <p className="text-ink-muted">No updates match this filter.</p>
                 </div>
             )}
         </div>

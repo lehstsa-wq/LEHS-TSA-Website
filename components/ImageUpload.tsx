@@ -160,7 +160,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           </div>
         )}
 
-        <p className="text-[11px] text-ink-muted">
+        <p className="text-xs text-ink-muted">
           JPG or PNG. Photos are resized to {MAX_DIM}px before saving.
         </p>
       </div>

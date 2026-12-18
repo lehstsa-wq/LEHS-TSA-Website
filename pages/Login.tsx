@@ -39,7 +39,7 @@ const Login: React.FC = () => {
     setIsSubmitting(true);
 
     if (!email.trim()) {
-      setError('Please enter your Email.');
+      setError('Please enter your email.');
       setIsSubmitting(false);
       return;
     }
@@ -55,9 +55,9 @@ const Login: React.FC = () => {
         err.code === 'auth/wrong-password';
 
       if (isAuthError) {
-        setError('Invalid Email or Password.');
+        setError("That email and password don't match. Please try again.");
       } else {
-        setError('Login failed. Please try again.');
+        setError("We couldn't sign you in. Please try again.");
       }
     } finally {
       setIsSubmitting(false);
@@ -66,25 +66,16 @@ const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ marginTop: -64 }}>
-      <SEO title="Login" description="Sign in to the Little Elm High School TSA Member Portal." />
+      <SEO title="Sign in" description="Sign in to your Little Elm TSA member account." />
 
-      <div className="relative w-full max-w-[440px] animate-fade-in">
+      <div className="relative w-full max-w-[460px] animate-fade-in">
         {/* Card */}
-        <div className="login-card rounded-2xl p-10 border border-space-500/60"
-          style={{
-            background: 'var(--login-card-bg)',
-          }}>
+        <div className="login-card rounded-2xl p-8">
 
           {/* Logo + title */}
           <div className="text-center mb-7">
-            <div className="brand-mark w-14 h-14 rounded-[14px] mx-auto mb-4 flex items-center justify-center"
-              style={{
-                background: 'var(--accent)',
-                boxShadow: 'none',
-              }}>
-            </div>
-            <h1 className="text-[28px] font-black tracking-tight text-ink mb-1.5">Member Portal</h1>
-            <p className="text-ink-dim text-sm">Sign in to access resources</p>
+            <h1 className="section-title mb-1.5">Sign in</h1>
+            <p className="text-ink-dim text-sm">Welcome back.</p>
           </div>
 
           {notice && (
@@ -108,7 +99,7 @@ const Login: React.FC = () => {
             {/* Email */}
             <div>
               <label htmlFor="login-email" className="block text-xs font-bold text-ink-dim mb-2 tracking-tight">
-                Email Address
+                Email
               </label>
               <div className="relative">
                 <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
@@ -159,7 +150,7 @@ const Login: React.FC = () => {
                   required
                 />
               </div>
-              <p className="text-[10px] text-ink-muted mt-2 font-mono">
+              <p className="text-xs text-ink-muted mt-2 font-mono">
                 Joined with an access code? It's still your password until you change it.
               </p>
             </div>
@@ -173,7 +164,7 @@ const Login: React.FC = () => {
                 <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
-                  Sign In
+                  Sign in
                 </>
               )}
             </button>

@@ -46,7 +46,7 @@ const AdminPanel: React.FC = () => {
         <div className="p-6 border-b border-space-500/30">
           <div className="flex items-center gap-2 text-electric-400">
              <Shield size={24} />
-             <span className="font-bold text-lg">Officer Portal</span>
+             <h1 className="font-bold text-lg">Officer portal</h1>
           </div>
         </div>
         <nav className="flex-1 overflow-y-auto py-4">
@@ -90,7 +90,7 @@ const AdminPanel: React.FC = () => {
             },
           ].map((group) => (
             <div key={group.label} className="mb-2">
-              <p className="px-4 pt-3 pb-1 text-[10px] font-black uppercase tracking-widest text-ink-muted">{group.label}</p>
+              <p className="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-widest text-ink-muted">{group.label}</p>
               <ul className="space-y-0.5 px-3">
                 {group.items.map((item) => (
                   <li key={item.id}>
@@ -105,7 +105,7 @@ const AdminPanel: React.FC = () => {
                       <item.icon size={16} />
                       {item.label}
                       {'badge' in item && (item as { badge?: number }).badge ? (
-                        <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center text-on-accent"
+                        <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold flex items-center justify-center text-on-accent"
                           style={{ background: 'var(--cta)' }}>
                           {(item as { badge?: number }).badge}
                         </span>
@@ -242,7 +242,7 @@ const OverviewTab: React.FC<{ onOpenApprovals: () => void }> = ({ onOpenApproval
                                     </p>
                                     <div className="flex flex-wrap gap-1 mt-1">
                                         {interest.skills.map(s => (
-                                            <span key={s} className="text-[10px] bg-space-600/60 px-2 py-0.5 rounded text-ink-dim">{s}</span>
+                                            <span key={s} className="text-xs bg-space-600/60 px-2 py-0.5 rounded text-ink-dim">{s}</span>
                                         ))}
                                     </div>
                                     {interest.notes && <p className="text-xs text-ink-muted mt-1 italic">"{interest.notes}"</p>}
@@ -282,7 +282,7 @@ const IssuesTab: React.FC = () => {
                         <div className="flex justify-between items-start mb-3">
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                                    <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
                                         report.priority === 'High' ? 'bg-gold-100 text-gold-700' :
                                         report.priority === 'Medium' ? 'bg-gold-100 text-gold-500' :
                                         'bg-electric-100 text-electric-500'
@@ -397,7 +397,7 @@ const MemberEditor: React.FC<{
                         onChange={setPhoto}
                         shape="circle"
                         size={72}
-                        placeholder={<span className="text-2xl font-black">{draft.name.charAt(0) || '?'}</span>}
+                        placeholder={<span className="text-2xl font-bold">{draft.name.charAt(0) || '?'}</span>}
                         onError={msg => showAlert('Photo', msg)}
                     />
                 </div>
@@ -420,7 +420,7 @@ const MemberEditor: React.FC<{
                             />
                         ))}
                     </div>
-                    <p className="text-[11px] text-ink-muted mt-2">
+                    <p className="text-xs text-ink-muted mt-2">
                         {photo
                             ? 'The photo is shown instead of the color tile. Remove it to use the color.'
                             : 'Used for this member\u2019s initials tile across the portal.'}
@@ -459,7 +459,7 @@ const MemberEditor: React.FC<{
                             <option value="officer">Officer</option>
                             <option value="advisor">Advisor</option>
                         </select>
-                        {!canChangeRole && <p className="text-[11px] text-ink-muted mt-1">Only advisors can change roles.</p>}
+                        {!canChangeRole && <p className="text-xs text-ink-muted mt-1">Only advisors can change roles.</p>}
                     </div>
                     <div>
                         <label className={labelClass}>Status</label>
@@ -552,7 +552,7 @@ const ApprovalsTab: React.FC = () => {
                     <p className="font-bold text-ink">{m.name}</p>
                     <p className="text-xs text-ink-muted break-all">{m.email}</p>
                     <div className="flex flex-wrap items-center gap-2 mt-2">
-                        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase ${m.accountType === 'parent' ? 'badge-gold' : 'badge-blue'}`}>
+                        <span className={`text-xs font-bold px-2 py-1 rounded uppercase ${m.accountType === 'parent' ? 'badge-gold' : 'badge-blue'}`}>
                             {m.accountType === 'parent' ? 'Parent' : 'Student'}
                         </span>
                         <span className="text-xs text-ink-dim">{accountLabel(m)}</span>
@@ -640,12 +640,12 @@ const MembersTab: React.FC = () => {
                                     </td>
                                     <td className="p-3 text-xs text-ink-muted">{m.email}</td>
                                     <td className="p-3">
-                                        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase ${m.role === 'advisor' ? 'bg-gold-100 text-gold-600' : 'bg-electric-100 text-electric-500'}`}>
+                                        <span className={`text-xs font-bold px-2 py-1 rounded uppercase ${m.role === 'advisor' ? 'bg-gold-100 text-gold-600' : 'bg-electric-100 text-electric-500'}`}>
                                             {m.role}
                                         </span>
                                     </td>
                                     <td className="p-3">
-                                        <span className={`text-[10px] font-bold px-2 py-1 rounded uppercase ${isApprovedMember(m) ? 'bg-electric-50 text-electric-500' : 'bg-space-700 text-ink-muted'}`}>
+                                        <span className={`text-xs font-bold px-2 py-1 rounded uppercase ${isApprovedMember(m) ? 'bg-electric-50 text-electric-500' : 'bg-space-700 text-ink-muted'}`}>
                                             {isApprovedMember(m) ? 'active' : m.status === 'archived' ? 'declined' : m.status}
                                         </span>
                                     </td>
@@ -759,7 +759,7 @@ const UpdatesTab: React.FC = () => {
                         <div key={a.id} className="p-4 bg-space-700/40 rounded-lg border border-space-500/20 flex justify-between items-start group">
                             <div>
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-space-600/60 text-ink-muted uppercase">{a.type}</span>
+                                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-space-600/60 text-ink-muted uppercase">{a.type}</span>
                                     <span className="text-xs text-ink-muted">{a.date}</span>
                                 </div>
                                 <h4 className="font-bold text-ink">{a.title}</h4>
@@ -802,7 +802,7 @@ const OfficerFields: React.FC<{
             <ImageUpload
                 value={draft.imageUrl || undefined}
                 onChange={v => onChange({ imageUrl: v ?? '' })}
-                placeholder={<span className="text-2xl font-black">{draft.name.charAt(0) || '?'}</span>}
+                placeholder={<span className="text-2xl font-bold">{draft.name.charAt(0) || '?'}</span>}
                 onError={onPhotoError}
             />
         </div>
@@ -938,7 +938,7 @@ const LeadershipTab: React.FC = () => {
                                         </div>
                                     </td>
                                     <td className="p-3 text-ink-dim">{o.role}</td>
-                                    <td className="p-3"><span className="text-[10px] bg-space-600/60 px-2 py-1 rounded uppercase font-bold text-ink-muted">{o.category}</span></td>
+                                    <td className="p-3"><span className="text-xs bg-space-600/60 px-2 py-1 rounded uppercase font-bold text-ink-muted">{o.category}</span></td>
                                     <td className="p-3 text-right whitespace-nowrap">
                                         <button onClick={() => openEdit(o)} className="text-ink-muted hover:text-electric-400 transition-colors mr-3" title="Edit">
                                             <Edit2 size={16} />
@@ -1078,15 +1078,15 @@ const ProjectsTab: React.FC = () => {
                             if (await confirm('Delete Project', 'Delete this project?', true, 'Delete')) {
                                 deleteProject(p.id);
                             }
-                        }} className="absolute top-2 right-2 p-1.5 bg-space-700 rounded-full text-gold-500 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm z-10"><Trash2 size={14}/></button>
+                        }} className="absolute top-2 right-2 p-1.5 bg-space-700 rounded-full text-gold-500 opacity-0 group-hover:opacity-100 shadow-sm z-10"><Trash2 size={14}/></button>
 
                         <div className="flex items-start justify-between mb-2 pr-8">
                             <h4 className="font-bold text-ink">{p.title}</h4>
                         </div>
 
                         <div className="flex flex-wrap gap-2 mb-2">
-                            <span className="text-[10px] bg-space-600/60 px-2 py-0.5 rounded text-ink-muted">{p.category}</span>
-                            {p.award && <span className="text-[10px] bg-gold-500/10 text-gold-400 px-2 py-0.5 rounded">{p.award}</span>}
+                            <span className="text-xs bg-space-600/60 px-2 py-0.5 rounded text-ink-muted">{p.category}</span>
+                            {p.award && <span className="text-xs bg-gold-500/10 text-gold-400 px-2 py-0.5 rounded">{p.award}</span>}
                         </div>
 
                         {p.imageUrl && (
@@ -1136,7 +1136,7 @@ const GalleryTab: React.FC = () => {
                 {galleryList.map(item => (
                     <div key={item.id} className="relative aspect-square group rounded-lg overflow-hidden bg-space-700/40">
                         <img src={item.imageUrl} alt={item.title || 'Gallery Image'} className="w-full h-full object-cover" />
-                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center">
                             <button onClick={async () => {
                                 if (await confirm('Delete Image', 'Delete this image?', true, 'Delete')) {
                                     deleteGalleryItem(item.id);
@@ -1319,7 +1319,7 @@ const InterestsTab: React.FC = () => {
                                             <td className="px-4 py-3">
                                                 <div className="flex flex-wrap gap-1">
                                                     {interest.skills.map(s => (
-                                                        <span key={s} className="px-2 py-0.5 bg-electric-500/10 text-electric-400 rounded text-[11px] font-medium">{s}</span>
+                                                        <span key={s} className="px-2 py-0.5 bg-electric-500/10 text-electric-400 rounded text-xs font-medium">{s}</span>
                                                     ))}
                                                 </div>
                                             </td>
@@ -1499,11 +1499,11 @@ const CompetitionsTab: React.FC = () => {
                 <div className="flex gap-3 shrink-0">
                     <div className="text-center px-4 py-2 bg-space-800 border border-space-500/30 rounded-xl shadow-sm">
                         <p className="text-lg font-bold text-ink">{totalLinks}</p>
-                        <p className="text-[11px] text-ink-muted">total links</p>
+                        <p className="text-xs text-ink-muted">total links</p>
                     </div>
                     <div className="text-center px-4 py-2 bg-space-800 border border-space-500/30 rounded-xl shadow-sm">
                         <p className="text-lg font-bold text-ink">{configuredCount}</p>
-                        <p className="text-[11px] text-ink-muted">configured</p>
+                        <p className="text-xs text-ink-muted">configured</p>
                     </div>
                 </div>
             </div>
@@ -1537,7 +1537,7 @@ const CompetitionsTab: React.FC = () => {
                             <button
                                 key={cat.id}
                                 onClick={() => setCategoryFilter(cat.id)}
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                                className={`px-2 py-0.5 rounded-full text-xs font-semibold transition-colors ${
                                     categoryFilter === cat.id
                                         ? 'bg-electric-500 text-white'
                                         : 'bg-space-700/60 text-ink-muted hover:bg-space-600/60'
@@ -1578,11 +1578,11 @@ const CompetitionsTab: React.FC = () => {
                                             {comp.title}
                                         </p>
                                         {comp.subtitle && (
-                                            <p className="text-[10px] text-ink-muted truncate">{comp.subtitle}</p>
+                                            <p className="text-xs text-ink-muted truncate">{comp.subtitle}</p>
                                         )}
                                     </div>
                                     {compLinks.length > 0 && (
-                                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-electric-500/10 text-electric-400 shrink-0">
+                                        <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-electric-500/10 text-electric-400 shrink-0">
                                             {compLinks.length}
                                         </span>
                                     )}
@@ -1610,13 +1610,13 @@ const CompetitionsTab: React.FC = () => {
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <h3 className="text-lg font-bold text-ink leading-tight">{selected.title}</h3>
                                     <span
-                                        className="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0"
+                                        className="text-xs font-bold px-2 py-0.5 rounded-full shrink-0"
                                         style={{ background: tint(meta.color, 13), color: meta.color }}
                                     >
                                         {meta.label}
                                     </span>
                                     {saved && (
-                                        <span className="flex items-center gap-1 text-[11px] font-semibold text-electric-400 shrink-0">
+                                        <span className="flex items-center gap-1 text-xs font-semibold text-electric-400 shrink-0">
                                             <CheckCircle size={11} /> Saved
                                         </span>
                                     )}
@@ -1696,7 +1696,7 @@ const CompetitionsTab: React.FC = () => {
                                     {editingIdx === i ? (
                                         /* Inline edit form */
                                         <div className="p-4 bg-electric-500/5 space-y-2.5">
-                                            <p className="text-[10px] font-bold text-electric-400 uppercase tracking-wider">Editing Link</p>
+                                            <p className="text-xs font-bold text-electric-400 uppercase tracking-wider">Editing Link</p>
                                             <input
                                                 autoFocus
                                                 value={editName}
@@ -1746,7 +1746,7 @@ const CompetitionsTab: React.FC = () => {
                                                     {isUploadedFile(link.url) ? 'Uploaded file' : link.url}
                                                 </p>
                                             </div>
-                                            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                                            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 shrink-0">
                                                 {isUploadedFile(link.url) ? (
                                                     <button
                                                         onClick={() => openLink(link.url)}
@@ -1790,7 +1790,7 @@ const CompetitionsTab: React.FC = () => {
                         {/* Add form */}
                         {showAdd && (
                             <div className="mt-4 border border-electric-500/30 rounded-xl p-4 bg-electric-500/5 space-y-3">
-                                <p className="text-[10px] font-bold text-electric-400 uppercase tracking-wider">New Link</p>
+                                <p className="text-xs font-bold text-electric-400 uppercase tracking-wider">New Link</p>
                                 <input
                                     autoFocus
                                     value={addName}
@@ -1858,7 +1858,7 @@ const AttendanceTab: React.FC = () => {
             showToast('Meeting created!', 'success');
         } catch (e: any) {
             console.error('Create meeting error:', e);
-            showToast(e?.message ?? 'Failed to create meeting. Check Firestore permissions.', 'error');
+            showToast(e?.message ?? "The meeting wasn't created. Check the Firestore permissions.", 'error');
         } finally {
             setSaving(false);
         }
@@ -1976,7 +1976,7 @@ const AttendanceTab: React.FC = () => {
                 <div className="flex items-center gap-2 mb-1">
                     <ExternalLink size={14} className="text-electric-400" />
                     <h3 className="font-bold text-ink text-sm">Google Sheets Sync</h3>
-                    {hasWebhook && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-electric-500/10 text-electric-400 border border-electric-500/30">Connected</span>}
+                    {hasWebhook && <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-electric-500/10 text-electric-400 border border-electric-500/30">Connected</span>}
                 </div>
                 <p className="text-xs text-ink-muted mb-3">
                     Paste a <strong>Google Apps Script</strong> Web App URL to push attendance directly to a Google Sheet with one click.{' '}
@@ -2070,8 +2070,8 @@ function doPost(e) {
                                     className="w-full flex items-center justify-between px-5 py-4 hover:bg-space-700/40 transition-colors text-left">
                                     <div className="flex items-center gap-4">
                                         <div className="text-center min-w-[48px]">
-                                            <p className="text-xl font-black text-electric-400 leading-none">{m.attendees.length}</p>
-                                            <p className="text-[10px] text-ink-muted">present</p>
+                                            <p className="text-xl font-bold text-electric-400 leading-none">{m.attendees.length}</p>
+                                            <p className="text-xs text-ink-muted">present</p>
                                         </div>
                                         <div>
                                             <p className="font-bold text-ink text-sm">{m.title}</p>
@@ -2282,7 +2282,7 @@ const ResultsTab: React.FC = () => {
                                             </button>
                                             <div className="flex items-start gap-3 mb-3">
                                                 <div>
-                                                    <p className={`text-sm font-black ${placementColors[r.placement] ?? 'text-ink'}`}>{r.placement}</p>
+                                                    <p className={`text-sm font-bold ${placementColors[r.placement] ?? 'text-ink'}`}>{r.placement}</p>
                                                     <p className="text-xs text-ink-muted">{r.year}</p>
                                                 </div>
                                             </div>
@@ -2410,7 +2410,7 @@ const ResourcesTab: React.FC = () => {
                                 <div>
                                     <div className="flex items-center gap-2">
                                         <p className="font-bold text-ink text-sm">{r.title}</p>
-                                        <span className="text-[10px] bg-space-600/60 text-ink-muted px-1.5 py-0.5 rounded uppercase">{r.type}</span>
+                                        <span className="text-xs bg-space-600/60 text-ink-muted px-1.5 py-0.5 rounded uppercase">{r.type}</span>
                                     </div>
                                     <a {...linkProps(r.url, msg => showToast(msg, 'error'))} className="text-xs text-electric-400 hover:underline">
                                         {isUploadedFile(r.url) ? 'Uploaded file' : r.url}
@@ -2503,7 +2503,7 @@ const SettingsTab: React.FC = () => {
                 <div className="mt-3 p-3 rounded-lg bg-space-700/40 border border-space-500/30 text-xs">
                     {nextEvent ? (
                         <>
-                            <span className="text-ink-muted uppercase tracking-wider font-bold text-[10px]">Currently showing</span>
+                            <span className="text-ink-muted uppercase tracking-wider font-bold text-xs">Currently showing</span>
                             <p className="text-ink font-bold mt-1">{nextEvent.title}</p>
                             <p className="text-ink-muted mt-0.5">
                                 {new Date(nextEvent.date).toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' })}
@@ -2704,9 +2704,9 @@ const OpportunitiesTab: React.FC = () => {
                         <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 mb-1">
                                 <span className="font-bold text-ink">{opp.title}</span>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-electric-500/10 text-electric-400">{opp.type}</span>
-                                {opp.featured && <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-gold-500/10 text-gold-400">Featured</span>}
-                                {opp.deadline && <span className="text-[10px] text-ink-muted">Due {new Date(opp.deadline).toLocaleDateString()}</span>}
+                                <span className="text-xs font-bold px-2 py-0.5 rounded bg-electric-500/10 text-electric-400">{opp.type}</span>
+                                {opp.featured && <span className="text-xs font-bold px-2 py-0.5 rounded bg-gold-500/10 text-gold-400">Featured</span>}
+                                {opp.deadline && <span className="text-xs text-ink-muted">Due {new Date(opp.deadline).toLocaleDateString()}</span>}
                             </div>
                             <p className="text-sm text-ink-muted truncate">{opp.organization}, {opp.description}</p>
                         </div>

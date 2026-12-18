@@ -4,14 +4,8 @@ import { useData } from '../context/DataContext';
 import { SEO } from '../components/SEO';
 import { Countdown } from '../components/Countdown';
 import { SectionHeader, SegmentedToggle } from '../components/sections';
+import { EVENT_CATEGORY_BADGE } from '../lib/labels';
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Competition: 'badge-gold',
-  Meeting:     'badge-blue',
-  Workshop:    'badge-purple',
-  Social:      'badge-green',
-  Fundraiser:  'badge-purple',
-};
 
 const CATEGORIES = ['All', 'Meeting', 'Competition', 'Workshop', 'Social', 'Fundraiser'];
 
@@ -33,17 +27,17 @@ const Events: React.FC = () => {
 
   return (
     <div>
-      <SEO title="Events" description="LEHS TSA upcoming events, competitions, and meetings. Stay on schedule." />
+      <SEO title="Events" description="Little Elm TSA meetings, competitions, and events." />
 
       {/* Hero */}
       <section className="relative py-6 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={{ y: 30 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
             <SectionHeader
               as="h1"
               eyebrow="Schedule"
-              title="Events & Calendar"
-              dek="Stay on top of every meeting, competition, workshop, and social event. Never miss a deadline."
+              title="Calendar"
+              dek="Meetings, competitions, workshops, and socials, all in one place."
             />
           </motion.div>
         </div>
@@ -63,7 +57,8 @@ const Events: React.FC = () => {
           <div className="flex gap-1.5 ml-auto flex-wrap">
             {CATEGORIES.map(c => (
               <button key={c} onClick={() => setCategory(c)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${category === c ? 'bg-gold-500 text-white' : 'bg-space-700/50 text-ink-muted hover:text-ink border border-space-500/50'}`}>
+                aria-pressed={category === c}
+                className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition-colors ${category === c ? 'bg-electric-500 border-electric-500 text-on-accent' : 'bg-space-800 border-space-500 text-ink-dim hover:text-ink'}`}>
                 {c}
               </button>
             ))}
@@ -75,7 +70,7 @@ const Events: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {renderEvents.length === 0 ? (
           <div className="text-center py-7 text-ink-muted">
-              <p>No events found for the current filters.</p>
+              <p>No events match these filters.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -87,22 +82,22 @@ const Events: React.FC = () => {
               return (
                 <motion.div
                   key={event.id}
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 20 }} whileInView={{ y: 0 }}
                   viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }}
                   className={`card flex gap-5 group ${event.status === 'Past' ? 'opacity-60' : ''}`}
                 >
                   {/* Date block */}
                   <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-space-700/80 border border-space-500/60 flex flex-col items-center justify-center">
-                    <div className="text-[10px] font-bold text-gold-500 uppercase tracking-wide">{mon}</div>
-                    <div className="text-2xl font-black text-ink leading-none">{day}</div>
-                    <div className="text-[10px] text-ink-muted">{yr}</div>
+                    <div className="text-xs font-bold text-gold-500 uppercase tracking-wide">{mon}</div>
+                    <div className="text-2xl font-bold text-ink leading-none">{day}</div>
+                    <div className="text-xs text-ink-muted">{yr}</div>
                   </div>
 
                   {/* Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="font-bold text-ink text-lg group-hover:text-electric-400 transition-colors">{event.title}</h3>
-                      <span className={`badge ${CATEGORY_COLORS[event.category] || 'badge-blue'} flex-shrink-0`}>{event.category}</span>
+                      <span className={`badge ${EVENT_CATEGORY_BADGE[event.category] || 'badge-blue'} flex-shrink-0`}>{event.category}</span>
                     </div>
                     {event.description && <p className="text-sm text-ink-dim mt-1.5 line-clamp-2">{event.description}</p>}
                     <div className="flex items-center gap-4 mt-3 text-xs text-ink-muted flex-wrap">

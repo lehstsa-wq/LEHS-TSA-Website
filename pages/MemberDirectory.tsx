@@ -8,6 +8,7 @@ import { useAuth, avatarColorOf, avatarPhotoOf } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { SEO } from '../components/SEO';
 import { User } from '../types';
+import { gradeLabel } from '../lib/labels';
 
 const GRADE_OPTIONS = ['All', '9', '10', '11', '12', 'Faculty', 'Alumni'];
 const ROLE_OPTIONS = ['All', 'member', 'officer', 'advisor'];
@@ -19,13 +20,6 @@ const roleBadge: Record<string, string> = {
   guest:   'bg-space-600/40 text-ink-muted border-space-500/30',
 };
 
-const gradeLabel = (g?: string) => {
-  if (!g) return '';
-  if (g === 'Faculty' || g === 'Alumni') return g;
-  const n = parseInt(g);
-  if (isNaN(n)) return g;
-  return `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} Grade`;
-};
 
 // ─── Member Card ─────────────────────────────────────────────────────────────
 
@@ -37,9 +31,9 @@ const MemberCard: React.FC<{ member: User; showContact: boolean }> = ({ member, 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
+      initial={{ y: 16 }}
+      animate={{ y: 0 }}
+      exit={{ scale: 0.95 }}
       className="card overflow-hidden"
     >
       {/* Top */}
@@ -62,11 +56,11 @@ const MemberCard: React.FC<{ member: User; showContact: boolean }> = ({ member, 
         <div className="flex-1 min-w-0">
           <h3 className="font-bold text-ink truncate">{member.name}</h3>
           <div className="flex flex-wrap items-center gap-2 mt-1">
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border capitalize ${roleBadge[member.role] ?? roleBadge.member}`}>
+            <span className={`text-xs font-bold px-2 py-0.5 rounded-full border capitalize ${roleBadge[member.role] ?? roleBadge.member}`}>
               {member.role}
             </span>
             {member.grade && (
-              <span className="flex items-center gap-1 text-[11px] text-ink-muted">
+              <span className="flex items-center gap-1 text-xs text-ink-muted">
                 <GraduationCap size={10} /> {gradeLabel(member.grade)}
               </span>
             )}
@@ -76,12 +70,12 @@ const MemberCard: React.FC<{ member: User; showContact: boolean }> = ({ member, 
           {showContact && (member.phone || member.email) && (
             <div className="flex flex-wrap gap-3 mt-2">
               {member.email && (
-                <a href={`mailto:${member.email}`} className="flex items-center gap-1 text-[11px] text-ink-dim hover:text-electric-400 transition-colors">
+                <a href={`mailto:${member.email}`} className="flex items-center gap-1 text-xs text-ink-dim hover:text-electric-400 transition-colors">
                   <Mail size={10} /> {member.email}
                 </a>
               )}
               {member.phone && (
-                <span className="flex items-center gap-1 text-[11px] text-ink-dim">
+                <span className="flex items-center gap-1 text-xs text-ink-dim">
                   <Phone size={10} /> {member.phone}
                 </span>
               )}
@@ -104,24 +98,24 @@ const MemberCard: React.FC<{ member: User; showContact: boolean }> = ({ member, 
       <AnimatePresence>
         {expanded && hasDetails && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ height: 0 }}
+            animate={{ height: 'auto' }}
+            exit={{ height: 0 }}
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
             <div className="pt-4 mt-4 border-t border-space-500/40 space-y-3">
               {member.bio && (
-                <p className="text-xs text-ink-dim leading-relaxed">{member.bio}</p>
+                <p className="text-sm text-ink-dim leading-relaxed">{member.bio}</p>
               )}
               {(member.skills?.length ?? 0) > 0 && (
                 <div>
-                  <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                  <p className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
                     <Tag size={9} /> Skills
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {member.skills!.map(s => (
-                      <span key={s} className="text-[10px] px-2 py-0.5 rounded-full bg-electric-500/10 text-electric-400 border border-electric-500/20 font-medium">
+                      <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-electric-500/10 text-electric-400 border border-electric-500/20 font-medium">
                         {s}
                       </span>
                     ))}
@@ -130,12 +124,12 @@ const MemberCard: React.FC<{ member: User; showContact: boolean }> = ({ member, 
               )}
               {(member.interests?.length ?? 0) > 0 && (
                 <div>
-                  <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5">
+                  <p className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5">
                     Competition Interests
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {member.interests!.map(i => (
-                      <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/20 font-medium">
+                      <span key={i} className="text-xs px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/20 font-medium">
                         {i}
                       </span>
                     ))}
@@ -196,9 +190,9 @@ const MemberDirectory: React.FC = () => {
       {/* Hero */}
       <section className="relative py-16 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="section-label inline-flex mb-4">Chapter Members</div>
-            <h1 className="section-title text-5xl lg:text-6xl mb-4">Member Directory</h1>
+          <motion.div initial={{ y: 28 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="section-label mb-2">Chapter members</div>
+            <h1 className="hero-title mb-4">Members</h1>
             <p className="section-body max-w-2xl">
               Find teammates, explore skills, and connect with chapter members. {activeMembers.length} members.
             </p>
@@ -251,15 +245,15 @@ const MemberDirectory: React.FC = () => {
         <AnimatePresence>
           {showFilters && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              initial={{ height: 0 }}
+              animate={{ height: 'auto' }}
+              exit={{ height: 0 }}
               className="overflow-hidden border-t border-space-500/30"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap gap-4 items-end">
                 {/* Grade */}
                 <div>
-                  <label className="block text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                  <label className="block text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
                     <GraduationCap size={9} /> Grade
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -276,7 +270,7 @@ const MemberDirectory: React.FC = () => {
 
                 {/* Role */}
                 <div>
-                  <label className="block text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                  <label className="block text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
                     <Shield size={9} /> Role
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -294,7 +288,7 @@ const MemberDirectory: React.FC = () => {
                 {/* Skill */}
                 {allSkills.length > 0 && (
                   <div>
-                    <label className="block text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                    <label className="block text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5 flex items-center gap-1">
                       <Tag size={9} /> Has Skill
                     </label>
                     <select

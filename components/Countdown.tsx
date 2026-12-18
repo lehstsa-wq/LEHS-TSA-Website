@@ -37,11 +37,11 @@ export const Countdown: React.FC = () => {
     <div className="flex flex-col items-center gap-2">
       <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center relative overflow-hidden"
         style={{ background: 'var(--p-navy)', border: '2px solid var(--p-steel)' }}>
-        <span className="relative font-heading text-5xl sm:text-6xl tabular-nums" style={{ color: 'var(--p-smoke)' }}>
+        <span className="relative font-heading text-4xl sm:text-5xl tabular-nums" style={{ color: 'var(--p-smoke)' }}>
           {String(val).padStart(2, '0')}
         </span>
       </div>
-      <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'var(--p-steel)' }}>{label}</span>
+      <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--p-ivory)' }}>{label}</span>
     </div>
   );
 
@@ -52,15 +52,15 @@ export const Countdown: React.FC = () => {
 
       <div className="relative max-w-3xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }} whileInView={{ y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.6 }}
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 text-xs font-bold uppercase tracking-widest"
-            style={{ background: 'var(--p-navy)', border: '2px solid var(--p-steel)', color: 'var(--p-steel)' }}>
-            Next Major Event
+            style={{ background: 'var(--p-navy)', border: '2px solid var(--p-steel)', color: 'var(--p-ivory)' }}>
+            Next big event
           </div>
 
-          <h2 className="text-5xl md:text-6xl mb-10 text-balance" style={{ color: 'var(--p-smoke)' }}>{nextEvent.title}</h2>
+          <h2 className="text-4xl md:text-5xl mb-10 text-balance" style={{ color: 'var(--p-smoke)' }}>{nextEvent.title}</h2>
 
           <div className="flex justify-center gap-6 sm:gap-10 mb-8">
             <TimeBox val={timeLeft.days}    label="Days" />
@@ -69,7 +69,7 @@ export const Countdown: React.FC = () => {
             <TimeBox val={timeLeft.seconds} label="Sec" />
           </div>
 
-          <p className="flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--p-steel)' }}>
+          <p className="flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--p-ivory)' }}>
             {new Date(targetDate).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
         </motion.div>

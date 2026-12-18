@@ -4,13 +4,10 @@ import { motion } from 'motion/react';
 import { useData } from '../context/DataContext';
 import { LazyImage } from '../components/LazyImage';
 import { SEO } from '../components/SEO';
-import { MILESTONES as TIMELINE, CHAPTER_YEARS } from '../data/milestones';
+import { MILESTONES as TIMELINE, CHAPTER_STATS } from '../data/milestones';
 import { SectionHeader, StatCard, Reveal } from '../components/sections';
 import { tint } from '../lib/color';
-
-/* ─────────────────────────────────────────────────────────────
-   TIMELINE DATA
-───────────────────────────────────────────────────────────── */
+import { TOTAL_COMPETITIONS } from '../data/competitions';
 
 /* ─────────────────────────────────────────────────────────────
    ABOUT PAGE
@@ -18,13 +15,12 @@ import { tint } from '../lib/color';
 const About: React.FC = () => {
   const { officersList } = useData();
   const executive = officersList.filter(o => o.category === 'Executive').slice(0, 6);
-  const advisors  = officersList.filter(o => o.category === 'Advisor');
 
   return (
     <div>
       <SEO
         title="About"
-        description="Learn about Little Elm High School TSA. Our history, mission, leadership team, and chapter milestones."
+        description="Who we are, what we care about, and how Little Elm TSA got started."
       />
 
       {/* ── Hero ── */}
@@ -32,15 +28,15 @@ const About: React.FC = () => {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 30 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6 }}
           >
             <SectionHeader
               as="h1"
-              eyebrow="Our Chapter"
+              eyebrow="About us"
               title="About LEHS TSA"
-              dek="We're a student-run Technology Student Association chapter dedicated to developing the next generation of tech leaders through competition, collaboration, and community."
+              dek="We're a student-run club at Little Elm High School. We meet to build projects, get ready for competitions, and hang out with people who like the same things."
             />
           </motion.div>
         </div>
@@ -51,47 +47,36 @@ const About: React.FC = () => {
       <section className="py-7 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-8 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: -30 }}
+            whileInView={{ x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="section-label inline-flex mb-4">Who We Are</div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-ink mb-6">
-              The only student organization devoted entirely to STEM.
+            <div className="section-label mb-2">What is TSA?</div>
+            <h2 className="section-title mb-6">
+              A national club for students who like to make things.
             </h2>
             <div className="space-y-5 text-ink-dim leading-relaxed text-base">
               <p>
-                The Technology Student Association (TSA) is the only student organization devoted
-                entirely to science, technology, engineering, and math. You do not need to be enrolled
-                in a STEM course to join, every student is welcome. With chapters in all 50 states and
-                over 250,000 members, TSA is the gold standard for tech-focused student activity.
+                The Technology Student Association (TSA) has more than 300,000 middle and high school
+                members in 48 states. It focuses on science, technology, engineering, and math, but you
+                don't need to take a STEM class to join.
               </p>
               <p>
-                At Little Elm High School, our chapter fosters personal growth, leadership, and
-                real-world skills. Members apply science, technology, engineering, and math concepts
-                through 30+ competitive events and collaborative projects.
-              </p>
-              <p>
-                Whether you're into coding, design, engineering, or leadership, there's a TSA event
-                built for you.
+                Our chapter competes in {TOTAL_COMPETITIONS} events, from coding and engineering to
+                video and design. If you like building things, there's probably an event for you.
               </p>
             </div>
             <Link to="/competitions" className="btn-primary mt-8 inline-flex">
-              Explore Competitions
+              See the events
             </Link>
           </motion.div>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-4">
-            {[
-              { val: 50,  label: 'Members',             color: 'var(--accent)' },
-              { val: 20,  label: 'State Qualifiers',    color: 'var(--cta)' },
-              { val: 14,  label: 'National Qualifiers', color: 'var(--accent)' },
-              { val: CHAPTER_YEARS, label: 'Years of Excellence', color: 'var(--accent)' },
-            ].map((s, i) => (
-              <Reveal key={i} delay={i * 80}>
-                <StatCard value={s.val} label={s.label} accent={s.color} />
+            {CHAPTER_STATS.map((stat, i) => (
+              <Reveal key={stat.label} delay={i * 80}>
+                <StatCard {...stat} />
               </Reveal>
             ))}
           </div>
@@ -102,39 +87,39 @@ const About: React.FC = () => {
       <section className="py-7 bg-space-950/60 border-y border-space-500/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="What Drives Us"
-            title="Mission & Values"
+            eyebrow="What we care about"
+            title="How we run the chapter"
             className="mb-7"
           />
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                title: 'Mission',
-                body: 'To foster personal growth, leadership, and opportunities in technology, innovation, design, and engineering for every student at Little Elm High School.',
+                title: 'Everyone is welcome',
+                body: "You don't need experience or a STEM class. Plenty of our members joined just to try something new.",
                 accent: 'var(--accent)',
               },
               {
-                title: 'Vision',
-                body: 'A world where every student has the technical skills, leadership experience, and competitive edge to shape the future of technology.',
+                title: 'Learn by doing',
+                body: 'We build real projects and learn as we go. Older members help newer ones get started.',
                 accent: 'var(--cta)',
               },
               {
-                title: 'Values',
-                body: 'Excellence in competition. Integrity in everything. Community above individual. Innovation as a mindset. Inclusion for every aspiring engineer and creator.',
+                title: 'Students lead',
+                body: 'Officers are students, elected by members. If you want to help run things, there is room for you.',
                 accent: 'var(--accent)',
               },
             ].map((v, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                key={v.title}
+                initial={{ y: 30 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="card group hover:border-opacity-80"
+                className="card"
               >
-                <h3 className="font-bold text-lg text-ink mb-3" style={{ color: v.accent }}>{v.title}</h3>
-                <p className="text-sm text-ink-dim leading-relaxed">{v.body}</p>
+                <h3 className="font-bold text-lg mb-3" style={{ color: v.accent }}>{v.title}</h3>
+                <p className="text-ink-dim leading-relaxed">{v.body}</p>
               </motion.div>
             ))}
           </div>
@@ -144,24 +129,24 @@ const About: React.FC = () => {
       {/* ── Timeline ── */}
       <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
         <SectionHeader
-          eyebrow="Our Story"
-          title="Chapter Milestones"
+          eyebrow="Our story"
+          title="How we got here"
           className="mb-7"
         />
 
         <div className="relative">
           {/* Center line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-electric-500/40 -translate-x-1/2 hidden md:block" />
+          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-space-500 -translate-x-1/2 hidden md:block" />
 
           <div className="space-y-12">
             {TIMELINE.map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 30 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`relative flex gap-8 items-start ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+                className={`relative flex gap-16 items-start ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
                 {/* Card */}
                 <div className="flex-1 card group">
@@ -172,11 +157,11 @@ const About: React.FC = () => {
                     </div>
                   </div>
                   <h3 className="font-bold text-lg text-ink mb-2">{item.title}</h3>
-                  <p className="text-sm text-ink-dim leading-relaxed">{item.body}</p>
+                  <p className="text-base text-ink-dim leading-relaxed">{item.body}</p>
                 </div>
 
                 {/* Center dot (desktop) */}
-                <div className="hidden md:flex flex-shrink-0 w-8 h-8 rounded-full border-2 z-10 items-center justify-center mt-4"
+                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-6 w-8 h-8 rounded-full border-2 z-10 items-center justify-center"
                   style={{ background: tint(item.accent, 13), borderColor: item.accent }}>
                   <div className="w-2 h-2 rounded-full" style={{ background: item.accent }} />
                 </div>
@@ -194,19 +179,19 @@ const About: React.FC = () => {
         <section className="py-7 bg-space-950/60 border-t border-space-500/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="flex items-end justify-between mb-6"
             >
               <div>
-                <div className="section-label inline-flex mb-4">Leadership</div>
-                <h2 className="section-title">Meet the Officers</h2>
+                <div className="section-label mb-2">Officers</div>
+                <h2 className="section-title">Who runs the chapter</h2>
               </div>
               <Link to="/officers"
                 className="flex items-center gap-1.5 text-sm text-electric-500 hover:text-electric-400 transition-colors font-medium">
-                Full Team
+                Meet the whole team
               </Link>
             </motion.div>
 
@@ -214,8 +199,8 @@ const About: React.FC = () => {
               {executive.map((officer, i) => (
                 <motion.div
                   key={officer.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 20 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.07 }}
                   className="group text-center"
@@ -232,7 +217,7 @@ const About: React.FC = () => {
                   <div className="text-sm font-semibold text-ink group-hover:text-electric-400 transition-colors truncate">
                     {officer.name}
                   </div>
-                  <div className="text-[11px] text-ink-muted mt-0.5">{officer.role}</div>
+                  <div className="text-xs text-ink-muted mt-0.5">{officer.role}</div>
                 </motion.div>
               ))}
             </div>
@@ -240,51 +225,19 @@ const About: React.FC = () => {
         </section>
       )}
 
-      {/* ── Faculty Advisors ── */}
-      {advisors.length > 0 && (
-        <section className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="section-label inline-flex mb-4">Faculty</div>
-          <h2 className="text-2xl font-bold text-ink mb-6">Our Advisors</h2>
-          <div className="flex flex-wrap gap-4">
-            {advisors.map(a => (
-              <div key={a.id} className="card flex items-center gap-4 min-w-[280px]">
-                <div className="w-12 h-12 rounded-xl overflow-hidden bg-space-700 flex-shrink-0">
-                  {a.imageUrl ? (
-                    <LazyImage src={a.imageUrl} alt={a.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-ink-muted text-xs font-bold">
-                      {a.name.charAt(0)}
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <div className="font-semibold text-ink text-sm">{a.name}</div>
-                  <div className="text-xs text-ink-muted">{a.role}</div>
-                  {a.email && (
-                    <a href={`mailto:${a.email}`} className="text-xs text-electric-500 hover:text-electric-400 transition-colors mt-1 block">
-                      {a.email}
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* ── CTA ── */}
       <section className="py-8 px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 30 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="max-w-xl mx-auto"
         >
-          <h2 className="text-3xl font-bold text-ink mb-4">Ready to be part of the story?</h2>
-          <p className="text-ink-dim mb-6">Join us this year and add your chapter to the next milestone.</p>
+          <h2 className="section-title mb-4">Want to join?</h2>
+          <p className="text-ink-dim mb-6">Sign-ups take a few minutes, and you can start coming to meetings right away.</p>
           <Link to="/join" className="btn-primary text-base px-8 py-4">
-            Join LEHS TSA
+            How to join
           </Link>
         </motion.div>
       </section>

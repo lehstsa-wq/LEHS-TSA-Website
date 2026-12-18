@@ -5,13 +5,11 @@ import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
-import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { ModalProvider } from './context/ModalContext';
 import { BackToTop } from './components/BackToTop';
 import { initAnalytics, trackPageView } from './lib/analytics';
 import { StickyMobileCTA } from './components/StickyMobileCTA';
-import { Cursor } from './components/art/Cursor';
 
 // Pages
 import Home from './pages/Home';
@@ -78,13 +76,11 @@ const App: React.FC = () => {
   return (
     <AuthProvider>
       <DataProvider>
-        <ThemeProvider>
           <ToastProvider>
             <ModalProvider>
               <Router>
                 <ScrollToTop />
                 <RouteTracker />
-                <Cursor />
                 <Layout>
                   <Suspense fallback={<RouteFallback />}>
                   <Routes>
@@ -181,7 +177,6 @@ const App: React.FC = () => {
             </Router>
             </ModalProvider>
           </ToastProvider>
-        </ThemeProvider>
       </DataProvider>
     </AuthProvider>
   );

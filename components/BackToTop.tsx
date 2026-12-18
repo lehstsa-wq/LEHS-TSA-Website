@@ -15,9 +15,9 @@ export const BackToTop: React.FC = () => {
     <AnimatePresence>
       {visible && (
         <motion.button
-          initial={{ opacity: 0, y: 20, scale: 0.8 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.8 }}
+          initial={{ y: 20, scale: 0.8 }}
+          animate={{ y: 0, scale: 1 }}
+          exit={{ y: 20, scale: 0.8 }}
           transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="fixed bottom-8 right-6 z-40 w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-110"

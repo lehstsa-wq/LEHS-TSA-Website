@@ -53,10 +53,10 @@ const CreateTeamForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         maxSize,
         description: description.trim(),
       });
-      showToast('Team created!', 'success');
+      showToast('Your team is set up.', 'success');
       onClose();
     } catch {
-      showToast('Failed to create team. Try again.', 'error');
+      showToast("We couldn't create the team. Please try again.", 'error');
     } finally {
       setSaving(false);
     }
@@ -64,9 +64,9 @@ const CreateTeamForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
+      initial={{ y: -12 }}
+      animate={{ y: 0 }}
+      exit={{ y: -12 }}
       className="bg-space-800 border border-electric-500/30 rounded-2xl shadow-lg p-6 mb-6"
     >
       <div className="flex items-center justify-between mb-5">
@@ -167,7 +167,7 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
       await joinTeam(team.id, user.id, user.name);
       showToast(`Joined ${team.name}!`, 'success');
     } catch {
-      showToast('Failed to join. Try again.', 'error');
+      showToast("We couldn't add you to the team. Please try again.", 'error');
     } finally {
       setActing(false);
     }
@@ -180,9 +180,9 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
     setActing(true);
     try {
       await leaveTeam(team.id, user.id);
-      showToast('Left the team.', 'success');
+      showToast('You left the team.', 'success');
     } catch {
-      showToast('Failed to leave. Try again.', 'error');
+      showToast("We couldn't remove you from the team. Please try again.", 'error');
     } finally {
       setActing(false);
     }
@@ -192,7 +192,7 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
     const ok = await confirm('Disband Team', `Disband ${team.name}? This cannot be undone.`, true, 'Disband');
     if (!ok) return;
     await deleteTeam(team.id);
-    showToast('Team disbanded.', 'success');
+    showToast('The team was deleted.', 'success');
   };
 
   const handleToggleClosed = async () => {
@@ -224,7 +224,7 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
       });
       showToast(`Roster for "${team.name}" submitted to Google Sheets!`, 'success');
     } catch {
-      showToast('Failed to submit roster. Check the webhook URL in Site Settings.', 'error');
+      showToast("The roster didn't send. Check the webhook URL in Admin → Site Settings.", 'error');
     } finally {
       setSubmitting(false);
     }
@@ -232,8 +232,8 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ y: 16 }}
+      animate={{ y: 0 }}
       className={`bg-space-800 border rounded-xl shadow-sm overflow-hidden transition-all ${
         isMember ? 'border-electric-500/40' : 'border-space-500/30'
       }`}
@@ -245,7 +245,7 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
             <div className="flex items-center gap-2 flex-wrap mb-1">
               <h3 className="font-bold text-ink text-base truncate">{team.name}</h3>
               {isMember && (
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-electric-500/10 text-electric-400 border border-electric-500/20">
+                <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-electric-500/10 text-electric-400 border border-electric-500/20">
                   {isLeader ? 'Your team' : 'Joined'}
                 </span>
               )}
@@ -300,9 +300,9 @@ const TeamCard: React.FC<{ team: Team }> = ({ team }) => {
         <AnimatePresence>
           {expanded && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              initial={{ height: 0 }}
+              animate={{ height: 'auto' }}
+              exit={{ height: 0 }}
               className="overflow-hidden"
             >
               <div className="flex flex-wrap gap-2 mb-3">
@@ -417,11 +417,11 @@ const Teams: React.FC = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 text-xs font-bold tracking-wider text-electric-400 uppercase bg-electric-500/10 rounded-full border border-electric-500/20">
                 <Shield size={11} /> Competition Teams
               </div>
-              <h1 className="text-4xl lg:text-5xl font-black text-ink tracking-tight mb-2">
+              <h1 className="hero-title mb-2">
                 Find Your <span className="text-electric-400">Team</span>
               </h1>
               <p className="text-ink-muted text-lg max-w-xl">
-                Browse open teams, join one that fits your skills, or start your own for any TSA competition.
+                Join a team that needs people, or start your own for any event.
               </p>
             </div>
             {user && (
@@ -443,7 +443,7 @@ const Teams: React.FC = () => {
               { label: 'My Teams', val: myTeams.length, color: 'text-electric-400' },
             ].map(s => (
               <div key={s.label}>
-                <div className={`text-2xl font-black ${s.color ?? 'text-ink'}`}>{s.val}</div>
+                <div className={`text-2xl font-bold ${s.color ?? 'text-ink'}`}>{s.val}</div>
                 <div className="text-xs text-ink-muted font-medium">{s.label}</div>
               </div>
             ))}
@@ -526,7 +526,7 @@ const Teams: React.FC = () => {
           {communityTeams.length === 0 ? (
             <div className="text-center py-10 border border-dashed border-space-500/30 rounded-2xl">
               <Users size={44} className="mx-auto text-ink-muted opacity-30 mb-3" />
-              <h3 className="font-bold text-ink mb-1">No teams found</h3>
+              <h3 className="font-bold text-ink mb-1">No teams yet</h3>
               <p className="text-sm text-ink-muted">
                 {teams.length === 0 ? 'Be the first to create a team!' : 'Try adjusting filters or be the first to create a team here.'}
               </p>
@@ -553,8 +553,8 @@ const Teams: React.FC = () => {
               <Users size={22} />
             </div>
             <div className="text-center sm:text-left">
-              <p className="font-bold text-ink">Want to join or create a team?</p>
-              <p className="text-sm text-ink-muted mt-0.5">Sign in to your LEHS TSA account to get started.</p>
+              <p className="font-bold text-ink">Want to join or start a team?</p>
+              <p className="text-sm text-ink-muted mt-0.5">Sign in first, then come back here.</p>
             </div>
             <a href="#/login" className="sm:ml-auto px-5 py-2.5 rounded-xl text-sm font-bold bg-electric-500 text-white hover:bg-electric-600 transition-colors shrink-0">
               Sign In

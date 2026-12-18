@@ -51,8 +51,8 @@ const CheckIn: React.FC = () => {
       <SEO title="Meeting Check-In" description="Check in to your TSA meeting." />
 
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 24 }}
+        animate={{ y: 0 }}
         className="w-full max-w-md"
       >
         {/* Header */}
@@ -60,22 +60,22 @@ const CheckIn: React.FC = () => {
           <div className="w-16 h-16 rounded-2xl bg-electric-500/20 flex items-center justify-center mx-auto mb-4 text-electric-400 font-mono text-xs font-bold">
             PIN
           </div>
-          <h1 className="text-3xl font-bold text-ink">Meeting Check-In</h1>
-          <p className="text-ink-muted mt-2 text-sm">Enter the PIN from your officer to mark attendance.</p>
+          <h1 className="hero-title">Meeting check-in</h1>
+          <p className="text-ink-muted mt-2 text-sm">Type in the PIN an officer gives you at the meeting.</p>
         </div>
 
         {/* Today's meetings (public info) */}
         {todayMeetings.length > 0 && status === 'idle' && (
           <div className="mb-6 space-y-2">
-            <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-2">Today's Meetings</p>
+            <p className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-2">Today's Meetings</p>
             {todayMeetings.map(m => (
               <div key={m.id} className="glass-card rounded-xl p-3 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-electric-500/15 flex items-center justify-center shrink-0 text-electric-400 text-[10px] font-bold">
+                <div className="w-8 h-8 rounded-lg bg-electric-500/15 flex items-center justify-center shrink-0 text-electric-400 text-xs font-bold">
                   CAL
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-ink truncate">{m.title}</p>
-                  <div className="flex items-center gap-3 text-[11px] text-ink-muted">
+                  <div className="flex items-center gap-3 text-xs text-ink-muted">
                     <span>{m.time}</span>
                     {m.location && <span>{m.location}</span>}
                   </div>
@@ -91,14 +91,14 @@ const CheckIn: React.FC = () => {
             {status === 'success' ? (
               <motion.div
                 key="success"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
                 className="text-center"
               >
-                <div className="w-16 h-16 rounded-full bg-electric-500/20 flex items-center justify-center mx-auto mb-4 text-electric-400 text-xs font-black uppercase tracking-wider">
+                <div className="w-16 h-16 rounded-full bg-electric-500/20 flex items-center justify-center mx-auto mb-4 text-electric-400 text-xs font-bold uppercase tracking-wider">
                   Done
                 </div>
-                <h2 className="text-xl font-bold text-ink mb-2">Checked In!</h2>
+                <h2 className="text-xl font-bold text-ink mb-2">You're checked in</h2>
                 <p className="text-ink-muted text-sm mb-6">You're marked present for <span className="text-ink font-semibold">{meetingTitle}</span>.</p>
                 <button onClick={reset} className="btn-primary w-full justify-center">
                   Check In Again
@@ -107,14 +107,14 @@ const CheckIn: React.FC = () => {
             ) : status === 'error' ? (
               <motion.div
                 key="error"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
                 className="text-center"
               >
-                <div className="w-16 h-16 rounded-full bg-gold-500/20 flex items-center justify-center mx-auto mb-4 text-gold-400 text-xs font-black uppercase tracking-wider">
+                <div className="w-16 h-16 rounded-full bg-gold-500/20 flex items-center justify-center mx-auto mb-4 text-gold-400 text-xs font-bold uppercase tracking-wider">
                   Error
                 </div>
-                <h2 className="text-xl font-bold text-ink mb-2">Check-In Failed</h2>
+                <h2 className="text-xl font-bold text-ink mb-2">That didn't work</h2>
                 <p className="text-ink-muted text-sm mb-6">{message}</p>
                 <button onClick={reset} className="btn-secondary w-full justify-center">
                   Try Again
@@ -124,8 +124,8 @@ const CheckIn: React.FC = () => {
               <motion.form
                 key="form"
                 onSubmit={handleSubmit}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{}}
+                animate={{}}
                 className="space-y-5"
               >
                 <div>
@@ -142,7 +142,7 @@ const CheckIn: React.FC = () => {
                     placeholder="Enter 4 to 6 digit PIN"
                     className="w-full bg-space-700/60 border border-space-500/50 rounded-xl px-4 py-3 text-2xl font-mono font-bold text-ink text-center tracking-[0.4em] placeholder-ink-muted focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 outline-none transition-all"
                   />
-                  <p className="text-[11px] text-ink-muted mt-2 text-center">
+                  <p className="text-xs text-ink-muted mt-2 text-center">
                     Signed in as <span className="text-ink font-semibold">{user.name}</span>
                   </p>
                 </div>
@@ -161,7 +161,7 @@ const CheckIn: React.FC = () => {
 
         {todayMeetings.length === 0 && status === 'idle' && (
           <p className="text-center text-xs text-ink-muted mt-4">
-            No meetings scheduled for today. Check back when a meeting is open.
+            There's no meeting open right now. Check back when one starts.
           </p>
         )}
       </motion.div>

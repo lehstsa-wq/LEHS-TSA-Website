@@ -31,7 +31,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({ src, alt, className, ...pr
     <div className={`relative overflow-hidden bg-space-700/40 ${className}`}>
       {/* Skeleton / Loading State */}
       {!isLoaded && !hasError && (
-        <div className="absolute inset-0 flex items-center justify-center animate-pulse">
+        <div className="absolute inset-0 flex items-center justify-center">
           <ImageIcon className="text-space-500/60" size={24} />
         </div>
       )}
@@ -45,7 +45,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({ src, alt, className, ...pr
           loading="lazy"
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
-          className={`w-full h-full object-cover transition-opacity duration-500 ${
+          className={`w-full h-full object-cover ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           {...props}
@@ -53,7 +53,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({ src, alt, className, ...pr
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-ink-muted">
            <ImageIcon size={32} />
-           <span className="text-[10px] mt-1 uppercase tracking-wider">Failed to Load</span>
+           <span className="text-xs mt-1 uppercase tracking-wider">Failed to Load</span>
         </div>
       )}
     </div>

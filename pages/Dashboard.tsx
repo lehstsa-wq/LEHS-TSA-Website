@@ -47,7 +47,7 @@ const Dashboard: React.FC = () => {
 
             {/* Avatar + name */}
             <div className="flex items-center gap-5">
-              <div className="brand-mark relative w-[72px] h-[72px] rounded-full flex items-center justify-center text-3xl font-black flex-shrink-0 border-2 border-white/10 overflow-hidden"
+              <div className="brand-mark relative w-[72px] h-[72px] rounded-full flex items-center justify-center text-3xl font-bold flex-shrink-0 border-2 border-white/10 overflow-hidden"
                 style={{
                   background: `#${avatarColorOf(user)}`,
                   boxShadow: 'none',
@@ -58,7 +58,7 @@ const Dashboard: React.FC = () => {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <h1 className="text-3xl font-black tracking-tight text-ink">
+                  <h1 className="hero-title">
                     Welcome, {firstName}
                   </h1>
                 </div>
@@ -77,7 +77,7 @@ const Dashboard: React.FC = () => {
                   className="relative btn-secondary text-sm px-4 py-2 flex items-center gap-2">
                   <Shield size={16} className="text-gold-400" /> Admin Console
                   {problemReports.filter(r => r.status === 'Open').length > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gold-500 text-white text-[9px] font-black flex items-center justify-center animate-pulse">
+                    <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gold-500 text-white text-xs font-bold flex items-center justify-center">
                       {problemReports.filter(r => r.status === 'Open').length}
                     </span>
                   )}
@@ -112,7 +112,7 @@ const Dashboard: React.FC = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-ink">Meeting Check-In</p>
-                <p className="text-xs text-ink-dim mt-0.5">Enter your PIN to mark attendance for today's meeting</p>
+                <p className="text-xs text-ink-dim mt-0.5">Enter the PIN to check in to today's meeting</p>
               </div>
               <span className="text-xs font-bold text-electric-500 px-3.5 py-2 rounded-lg flex-shrink-0 bg-electric-100 border border-electric-300/30">
                 Check In
@@ -164,9 +164,9 @@ const Dashboard: React.FC = () => {
                         style={{ background: UPDATE_DOT_COLORS[update.type] ?? 'var(--accent)' }} />
                       <div className="flex-1 min-w-0">
                         <h3 className="text-sm font-semibold text-ink mb-0.5 truncate">{update.title}</h3>
-                        <p className="text-xs text-ink-dim line-clamp-2 leading-relaxed">{update.content}</p>
+                        <p className="text-sm text-ink-dim line-clamp-2 leading-relaxed">{update.content}</p>
                       </div>
-                      <span className="text-[10px] text-ink-muted font-mono flex-shrink-0 mt-0.5">{update.date}</span>
+                      <span className="text-xs text-ink-muted font-mono flex-shrink-0 mt-0.5">{update.date}</span>
                     </div>
                   )) : (
                     <div className="p-10 text-center text-ink-muted text-sm">No recent updates.</div>
@@ -193,7 +193,7 @@ const Dashboard: React.FC = () => {
                     <div className="flex-1 flex flex-col items-center justify-center text-center py-4 rounded-xl border border-dashed border-space-500/40"
                       style={{ background: 'var(--c-surface)' }}>
                       <p className="text-xs text-ink-muted max-w-[160px]">
-                        Browse events and submit your interest to get placed on a team.
+                        Look through the events and tell us which ones you'd like to try.
                       </p>
                     </div>
                   )}
@@ -227,7 +227,7 @@ const Dashboard: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-start justify-between mb-6">
                   <div>
-                    <p className="text-[9px] font-black uppercase tracking-[0.22em] text-white/40 mb-0.5">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/40 mb-0.5">
                       Technology Student Association
                     </p>
                     <p className="text-base font-bold tracking-wide">LEHS Chapter</p>
@@ -240,21 +240,21 @@ const Dashboard: React.FC = () => {
 
                 {/* Name */}
                 <div className="mb-5">
-                  <p className="text-[9px] text-white/40 font-mono uppercase tracking-widest mb-0.5">Member Name</p>
+                  <p className="text-xs text-white/40 font-mono uppercase tracking-widest mb-0.5">Member Name</p>
                   <p className="text-lg font-bold tracking-tight truncate">{user?.name}</p>
                 </div>
 
                 {/* ID + Grade */}
                 <div className="flex items-end justify-between">
                   <div>
-                    <p className="text-[9px] text-white/40 font-mono uppercase tracking-widest mb-0.5">Member ID</p>
+                    <p className="text-xs text-white/40 font-mono uppercase tracking-widest mb-0.5">Member ID</p>
                     <p className="text-sm font-mono font-bold px-2 py-0.5 rounded-md"
                       style={{ background: 'var(--p-navy)' }}>
                       {user?.memberId ?? '··· PENDING ···'}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[9px] text-white/40 font-mono uppercase tracking-widest mb-0.5">Grade</p>
+                    <p className="text-xs text-white/40 font-mono uppercase tracking-widest mb-0.5">Grade</p>
                     <p className="text-base font-bold">{user?.grade ?? 'N/A'}</p>
                   </div>
                 </div>
@@ -262,7 +262,7 @@ const Dashboard: React.FC = () => {
                 {/* Footer strip */}
                 <div className="mt-5 pt-4 flex items-center justify-between"
                   style={{ borderTop: '2px solid var(--p-steel)' }}>
-                  <span className="text-[9px] text-white/35 font-mono uppercase tracking-widest">2026-2027 Season</span>
+                  <span className="text-xs text-white/35 font-mono uppercase tracking-widest">2026-2027 Season</span>
                 </div>
               </div>
             </div>
@@ -286,7 +286,7 @@ const Dashboard: React.FC = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-ink truncate">{resource.title}</p>
-                      <p className="text-[10px] text-ink-muted uppercase tracking-wider font-mono">{resource.type}</p>
+                      <p className="text-xs text-ink-muted uppercase tracking-wider font-mono">{resource.type}</p>
                     </div>
                     <ExternalLink size={12} className="text-ink-ghost group-hover:text-electric-400 transition-colors flex-shrink-0" />
                   </a>

@@ -1,187 +1,138 @@
 /* ============================================================
-   FONTS: Gurajada (headings / display), Source Sans 3 (body and UI)
+   LEHS TSA · Global styles
+   Type:    Fira Mono (headings) + Josefin Sans (body/UI)
+   Palette: based on Sanzo Wada combination 266
+            Spectrum Red #E31F26 · Ivory Buff #EBD3A2 · Rainette Green #8FA071,
+            with Benzol Green shifted toward blue and the canvas lifted to white.
+   Text colors are tuned for contrast (WCAG AA, 4.5:1 or better).
+   Fonts are loaded once, from index.html.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Gurajada&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   PALETTE
-   Light: Molten Lava #780000 · Scarlet #cc2200 · White Smoke #f5f5f5
-          Deep Space Blue #003049 · Steel Blue #669bbc
-   Dark:  Navy #082230 · Deep Space Blue #003049 · Steel Blue #669bbc
-          White Smoke #f5f5f5 · Bright Scarlet #ff6347
-
-   Everything is opaque. Tailwind opacity modifiers (`bg-x/30`) compile to a
-   solid color-mix of x into --c-bg (see tailwind.config.js), and the few
-   in-between shades below are mixes of palette colors, never alpha.
-   ============================================================ */
 :root {
-  --p-lava:     #780000;
-  --p-scarlet:    #cc2200;   /* scarlet: 5.1:1 under White Smoke text */
-  --p-smoke:    #f5f5f5;
-  --p-deep:     #003049;
-  --p-steel:    #669bbc;
-  --p-charcoal: #121212;
-  --p-navy:     #082230;   /* dark canvas: Deep Space Blue toward charcoal */
-  --p-scarlet-bright:    #ff6347;   /* dark-mode scarlet: 5.6:1 on navy */
+  /* ── Palette ─────────────────────────────────────────────── */
+  --p-red:       #E31F26;   /* Spectrum Red: decoration, fills with light text */
+  --p-ivory:     #EBD3A2;   /* Ivory Buff: warm surfaces                       */
+  --p-rainette:  #8FA071;   /* Rainette Green: soft borders, tags              */
+  --p-blue:      #2E7FB0;   /* Benzol Green shifted to blue: icons, highlights */
 
-  /* ── Dark mode (default) ────────────────────────────────── */
-  --c-bg:           var(--p-navy);       /* canvas */
-  --c-surface:      var(--p-deep);       /* cards, nav: "elevated" */
-  --c-card:         var(--p-deep);
-  --c-border:       var(--p-steel);
-  --c-border-muted: color-mix(in srgb, var(--p-steel) 40%, var(--p-navy));
+  /* Contrast-safe companions (not palette hues, chosen for legibility) */
+  --p-ink:        #1F2A27;  /* 13.6:1 on canvas */
+  --p-red-ink:    #B8171D;  /* Spectrum Red, deepened for text: 6.1:1 */
+  --p-blue-ink:   #1B5E8C;  /* blue for text and buttons: 6.7:1 on canvas, 6.9:1 under white */
+  --p-paper:      #FBFBF9;  /* canvas: almost white */
+  --p-white:      #FFFFFF;  /* cards, light text on fills */
+  --p-slate:      #123A4A;  /* deep feature bands */
+  --p-slate-deep: #0F3344;
 
-  --c-text:         var(--p-smoke);
-  --c-text-dim:     var(--p-smoke);
-  --c-text-muted:   var(--p-steel);
-  --c-text-ghost:   var(--p-steel);
+  /* Aliases older components reference directly */
+  --p-smoke:    var(--p-white);
+  --p-charcoal: var(--p-ink);
+  --p-deep:     var(--p-slate);
+  --p-navy:     var(--p-slate-deep);
+  --p-steel:    var(--p-rainette);
 
-  --accent:         var(--p-steel);      /* links, active states, info */
-  --accent-hover:   color-mix(in srgb, var(--p-steel) 70%, var(--p-smoke));
-  --cta:            var(--p-scarlet-bright);      /* primary buttons & CTAs */
-  --cta-hover:      color-mix(in srgb, var(--p-scarlet-bright) 80%, var(--p-smoke));
-  --alert:          var(--p-scarlet-bright);
-  --alert-hover:    color-mix(in srgb, var(--p-scarlet-bright) 80%, var(--p-smoke));
-  --c-on-accent:    var(--p-charcoal);   /* text on --accent / --cta fills */
+  /* ── Roles ───────────────────────────────────────────────── */
+  --c-bg:           var(--p-paper);
+  --c-surface:      #F3F3EF;   /* bands, footer: a soft off-white */
+  --c-card:         var(--p-white);
+  --c-border:       #76845C;   /* Rainette, deepened: 3.7:1 for form controls */
+  --c-border-muted: color-mix(in srgb, var(--p-rainette) 28%, var(--p-white));
 
-  --space-950: var(--p-navy);
-  --space-900: var(--p-navy);
-  --space-800: var(--p-deep);
-  --space-700: var(--p-deep);
-  --space-600: color-mix(in srgb, var(--p-deep) 80%, var(--p-steel));
-  --space-500: var(--p-steel);
+  --c-text:       var(--p-ink);
+  --c-text-dim:   #3E4A45;     /* 9.4:1 */
+  --c-text-muted: #5C6660;     /* 5.5:1 */
+  --c-text-ghost: #5C6660;
 
-  /* Legacy token names, kept so existing components follow the palette */
-  --c-blue:         var(--accent);
-  --c-blue-bright:  var(--accent);
-  --c-red:          var(--cta);
-  --c-red-bright:   var(--cta-hover);
-  --c-gold:         var(--cta);
-  --c-gold-bright:  var(--cta-hover);
-  --c-amber:        var(--alert);
-  --c-amber-bright: var(--alert);
-  --c-purple:       var(--accent);
-  --c-green:        var(--p-steel);
-  --c-hairline:     var(--c-border-muted);
+  --accent:       var(--p-blue-ink);
+  --accent-hover: #144A70;
+  --cta:          var(--p-red-ink);
+  --cta-hover:    #96121A;
+  --alert:        var(--p-red-ink);
+  --alert-hover:  #96121A;
+  --c-on-accent:  var(--p-white);
 
-  --glow-blue:   none;
-  --glow-red:    none;
-  --glow-gold:   none;
-  --glow-amber:  none;
-  --glow-purple: none;
-  --shadow-card:       none;
-  --shadow-card-hover: none;
-  --shadow-elevated:   none;
+  --space-950: var(--c-bg);
+  --space-900: var(--c-bg);
+  --space-800: var(--c-card);
+  --space-700: var(--c-card);
+  --space-600: color-mix(in srgb, var(--p-rainette) 14%, var(--p-white));
+  --space-500: var(--p-rainette);
 
-  --font-heading: 'Gurajada', 'Source Sans 3', Arial, sans-serif;
-  --font-body:    'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
-  --font-sans:    'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
-  --font-mono:    'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+  /* ── Type ────────────────────────────────────────────────── */
+  --font-heading: 'Fira Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-body:    'Josefin Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
-  /* Motion */
-  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* ── Shape & depth: soft corners, solid outlines, nothing see-through ── */
+  --radius:      1rem;
+  --radius-lg:   1.5rem;
+  --shadow-card:       0 0 0 1px #E4E4DE;
+  --shadow-card-hover: 0 0 0 1px #C9CCC3;
+
+  /* ── Motion ──────────────────────────────────────────────── */
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur-fast:   150ms;
   --dur-normal: 250ms;
-  --dur-slow:   400ms;
+
+  /* ── Layout rhythm ───────────────────────────────────────── */
+  --section-py:  clamp(2rem, 4vw, 4rem);
+  --measure-dek: 60ch;
+  --card-radius: var(--radius-lg);
+  --card-pad:    1.75rem;
+  --stat-radius: var(--radius);
+  --stat-pad:    2rem;
 
   --login-card-bg:      var(--c-card);
   --login-input-bg:     var(--c-bg);
   --login-input-border: var(--c-border);
 
-  /* ── Layout rhythm (public page restyle) ─────────────────── */
-  --section-py:   clamp(1.25rem, 2.2vw, 2.25rem);
-  --measure-dek:  58ch;
-  --card-radius:  1.25rem;
-  --card-pad:     1.5rem;
-  --stat-radius:  0.375rem;
-  --stat-pad:     2rem;
-}
-
-/* ── Light mode ───────────────────────────────────────────── */
-html.light {
-  /* Canvas is a soft steel-blue tint (#e4eaee), less glaring than plain
-     White Smoke. Cards are White Smoke so they read as raised; bars and
-     bands are a deeper tint. 12% keeps Scarlet text at 4.56:1. */
-  --c-bg:           color-mix(in srgb, var(--p-steel) 12%, var(--p-smoke));
-  --c-surface:      color-mix(in srgb, var(--p-steel) 22%, var(--p-smoke));
-  --c-card:         var(--p-smoke);
-  --c-border:       var(--p-steel);
-  --c-border-muted: color-mix(in srgb, var(--p-steel) 45%, var(--p-smoke));
-
-  --c-text:         var(--p-deep);
-  --c-text-dim:     var(--p-deep);
-  /* Steel Blue darkened toward Deep Space Blue for text only: plain #669bbc
-     is too faint on the light canvas; this mix (#336682) is 5.1:1 on it.
-     Borders and icons keep the true Steel Blue. */
-  --c-text-muted:   color-mix(in srgb, var(--p-steel) 50%, var(--p-deep));
-  --c-text-ghost:   color-mix(in srgb, var(--p-steel) 50%, var(--p-deep));
-
-  --accent:         var(--p-deep);
-  --accent-hover:   color-mix(in srgb, var(--p-deep) 75%, var(--p-steel));
-  --cta:            var(--p-scarlet);
-  --cta-hover:      var(--p-lava);
-  --alert:          var(--p-lava);
-  --alert-hover:    var(--p-lava);
-  --c-on-accent:    var(--p-smoke);
-
-  --space-950: var(--c-bg);
-  --space-900: var(--c-bg);
-  --space-800: var(--p-smoke);
-  --space-700: var(--p-smoke);
-  --space-600: color-mix(in srgb, var(--p-steel) 25%, var(--p-smoke));
-  --space-500: var(--p-steel);
-
   color-scheme: light;
 }
 
 /* ============================================================
-   BASE STYLES
+   BASE
    ============================================================ */
 @layer base {
+  /* 17px root: Josefin Sans has a small x-height, so body copy is
+     nudged up for comfortable reading (16px+ per Figma guidance). */
   html {
-    color-scheme: dark;
-  }
-
-  html.light {
-    color-scheme: light;
+    font-size: 106.25%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
 
   body {
     font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
     background-color: var(--c-bg);
     color: var(--c-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* `overflow-x: hidden` here forced the computed overflow-y to `auto`,
-       which made body its own scroll container nested inside the document
-       scroller. A wheel gesture then landed on body, which cannot scroll,
-       before chaining to the real scroller — the first gesture appeared to do
-       nothing. `clip` clips the same overflow without creating a scroll
-       container, so overflow-y stays `visible`. */
+    text-rendering: optimizeLegibility;
+    /* `clip` (not `hidden`) so body never becomes its own scroll container. */
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-weight: 400;
-    /* Gurajada has a single weight; a faked bold (from font-bold/black
-       utilities) smears and compresses it, so never synthesize one. */
-    font-synthesis: none;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--c-text);
+    text-wrap: balance;
   }
 
-  p, blockquote, caption, figcaption, li {
-    font-family: var(--font-body);
-  }
+  p, li, blockquote, figcaption { text-wrap: pretty; }
+  p { max-width: 75ch; }
+
+  a { text-underline-offset: 0.2em; }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   ::selection {
@@ -189,14 +140,17 @@ html.light {
     color: var(--c-on-accent);
   }
 
-  ::-webkit-scrollbar         { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track   { background: var(--c-bg); }
-  ::-webkit-scrollbar-thumb   { background: var(--p-steel); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+  ::-webkit-scrollbar       { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--c-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--p-rainette);
+    border: 3px solid var(--c-bg);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--c-border); }
 
   ::placeholder { color: var(--c-text-muted); opacity: 1; }
 
-  /* Disabled controls go solid gray rather than translucent. */
   button:disabled,
   input:disabled,
   select:disabled,
@@ -204,128 +158,118 @@ html.light {
     filter: grayscale(1);
     cursor: not-allowed;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* ============================================================
-   COMPONENT LAYER
+   COMPONENTS
    ============================================================ */
 @layer components {
-
-  /* Formerly glassmorphism; solid surfaces so contrast is knowable. */
-  /* Filled surfaces carry no outline: the fill alone separates them. */
   .glass,
-  .glass-light,
   .glass-card {
     background: var(--c-card);
     border: none;
+    box-shadow: var(--shadow-card);
   }
 
-  /* Formerly gradient text; now solid palette colors. */
-  .text-gradient-blue { color: var(--accent); }
-  .text-gradient-gold { color: var(--cta); }
-  .text-gradient-hero { color: var(--c-text); }
-  .text-shimmer       { color: var(--c-text-muted); }
-
-  .border-glow-blue  { border-color: var(--accent); }
-  .border-glow-gold  { border-color: var(--cta); }
-  .border-glow-amber { border-color: var(--alert); }
-
-  /* ── BUTTONS ─────────────────────────────────────────────── */
-  /* Primary CTA: Brick Red (light) / Pastel Coral (dark) */
-  .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-200 overflow-hidden;
+  /* ── Buttons: pill shaped, 44px+ touch targets ───────────── */
+  .btn-primary,
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold;
+    min-height: 2.75rem;
     font-family: var(--font-body);
-    background: var(--cta);
+    letter-spacing: 0.01em;
+    transition: background-color var(--dur-normal) var(--ease-smooth),
+                border-color var(--dur-normal) var(--ease-smooth),
+                transform var(--dur-normal) var(--ease-smooth),
+                box-shadow var(--dur-normal) var(--ease-smooth);
+  }
+  .btn-primary {
+    background: var(--accent);
     color: var(--c-on-accent);
   }
-  .btn-primary:hover {
-    background: var(--cta-hover);
-    transform: translateY(-1px);
-  }
-  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-  /* Secondary: outlined */
   .btn-secondary {
-    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-200;
-    font-family: var(--font-body);
-    background: var(--c-bg);
-    border: 2px solid var(--accent);
+    background: var(--c-card);
+    border: 1.5px solid var(--c-border);
     color: var(--c-text);
   }
-  .btn-secondary:hover {
-    background: var(--c-surface);
-    transform: translateY(-1px);
-  }
+  .btn-secondary:hover { background: var(--c-surface); border-color: var(--accent); transform: translateY(-1px); }
 
-  .btn-gold {
-    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-200;
-    font-family: var(--font-body);
-    background: var(--cta);
-    color: var(--c-on-accent);
-  }
-  .btn-gold:hover {
-    background: var(--cta-hover);
-    transform: translateY(-1px);
-  }
+  .btn-primary:active,
+  .btn-secondary:active { transform: translateY(0); }
 
-  /* ── CARDS ───────────────────────────────────────────────── */
+  /* ── Cards ───────────────────────────────────────────────── */
   .card {
-    @apply rounded-2xl p-6 transition-all duration-300;
+    @apply p-6;
+    border-radius: var(--radius-lg);
     background: var(--c-card);
-    border: none;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow var(--dur-normal) var(--ease-smooth),
+                transform var(--dur-normal) var(--ease-smooth);
   }
-  /* Solid inset ring on hover instead of a resting hairline. */
   .card:hover {
-    box-shadow: inset 0 0 0 2px var(--accent);
-    transform: translateY(-2px);
-  }
-  .card-gold:hover {
-    box-shadow: inset 0 0 0 2px var(--cta);
+    box-shadow: var(--shadow-card-hover);
     transform: translateY(-2px);
   }
 
-  /* ── BADGES ──────────────────────────────────────────────── */
+  /* ── Badges ──────────────────────────────────────────────── */
   .badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
     font-family: var(--font-body);
+    letter-spacing: 0.04em;
   }
-  .badge-blue   { background: var(--accent); color: var(--c-on-accent); border: none; }
-  .badge-gold   { background: var(--cta);    color: var(--c-on-accent); border: none; }
-  .badge-purple { background: var(--p-deep); color: var(--p-smoke);     border: none; }
-  .badge-green  { background: var(--p-steel); color: var(--p-charcoal); border: none; }
-  .badge-amber  { background: var(--alert);  color: var(--c-on-accent); border: none; }
+  .badge-blue   { background: color-mix(in srgb, var(--p-blue) 12%, var(--p-white)); color: var(--accent); }
+  .badge-gold   { background: color-mix(in srgb, var(--p-red) 9%, var(--p-white));    color: var(--cta); }
+  .badge-purple { background: var(--p-slate); color: var(--p-white); }
+  .badge-green  { background: var(--p-rainette); color: var(--p-ink); }
 
-  /* ── SECTION HEADINGS ────────────────────────────────────── */
+  /* ── Section headings ────────────────────────────────────── */
   .section-label {
-    @apply badge badge-blue mb-4 uppercase tracking-widest text-[11px];
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
   }
 
   .section-title {
-    @apply text-4xl md:text-5xl lg:text-6xl tracking-tight;
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
+    line-height: 1.2;
     font-family: var(--font-heading);
     color: var(--c-text);
   }
 
   .section-body {
     @apply text-lg leading-relaxed;
-    font-family: var(--font-body);
     color: var(--c-text-dim);
   }
 
-  /* ── PUBLIC PAGE HEADERS ─────────────────────────────────── */
   .hero-title {
     font-family: var(--font-heading);
-    font-size: clamp(3rem, 7.5vw, 5.75rem);
-    line-height: 0.95;
-    font-weight: 400;
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     color: var(--c-text);
   }
 
   .section-h2 {
     font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1;
-    font-weight: 400;
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    font-weight: 500;
     color: var(--c-text);
   }
 
@@ -333,99 +277,75 @@ html.light {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: var(--font-heading);
-    font-size: 1.375rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.14em;
     color: var(--accent);
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.75rem;
   }
-  .section-eyebrow__flank {
-    font-size: 0.5em;
-    line-height: 1;
-  }
+  .section-eyebrow__flank { color: var(--p-red); font-size: 0.75em; line-height: 1; }
 
   .section-dek {
     font-family: var(--font-body);
-    font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
-    line-height: 1.4;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.6;
     color: var(--c-text-dim);
     max-width: var(--measure-dek);
     margin-top: 0.75rem;
   }
 
-  .stage-visual { animation: stageFade 500ms ease both; }
-  @keyframes stageFade { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    .stage-visual { animation: none; }
-  }
+  .stage-visual { animation: stageRise 400ms ease both; }
+  @keyframes stageRise { from { transform: translateY(8px); } to { transform: none; } }
 
-  /* Hero copy sits on a solid panel over the photograph. */
+  /* Hero copy sits on a soft panel over the photograph. */
   .hero-panel {
-    background: var(--c-bg);
-    border-radius: 1.5rem;
+    background: var(--c-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
   }
 
   .divider {
-    height: 2px;
+    height: 1px;
     background: var(--c-border-muted);
-  }
-
-  .terminal-text {
-    font-family: var(--font-mono);
-    color: var(--c-text-muted);
-    font-size: 0.875rem;
-  }
-  .terminal-prompt::before {
-    content: '$ ';
-    color: var(--accent);
   }
 
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  /* Decorative glows and grids are gone: the site is flat and solid. */
-  .orb, .grid-bg { display: none; }
-
   .highlight-bar {
     @apply absolute left-0 top-0 w-1 h-full rounded-l-full;
-    background: var(--cta);
+    background: var(--p-red);
   }
 
   .cta-gradient-box {
     background: var(--c-surface);
-    border-radius: 1.5rem;
+    border-radius: var(--radius-lg);
   }
 
   .stat-value {
-    @apply text-5xl leading-none tracking-tight;
+    @apply text-4xl leading-none;
     font-family: var(--font-heading);
+    font-weight: 500;
   }
   .stat-label {
-    @apply text-xs font-semibold tracking-[0.15em] mt-1.5 uppercase;
-    font-family: var(--font-body);
+    @apply text-xs font-semibold mt-2 uppercase;
+    letter-spacing: 0.12em;
     color: var(--c-text-muted);
-  }
-
-  .page-section     { @apply py-14 px-4 sm:px-6 lg:px-8; }
-  .page-section-alt {
-    @apply py-12;
-    background-color: var(--c-surface);
-    border-top: 2px solid var(--c-border-muted);
-    border-bottom: 2px solid var(--c-border-muted);
   }
 
   .login-card {
     background: var(--login-card-bg);
-    border-color: var(--c-border);
+    border-color: var(--c-border-muted);
+    box-shadow: var(--shadow-card);
   }
 }
 
 /* ============================================================
    FEWER OUTLINES
-   A box that already has a solid bg-space-* fill is separated by that fill,
-   so its neutral outline is dropped. Form fields keep theirs, and accent
-   outlines (border-electric-*, border-gold-*) are untouched.
+   A box with a solid bg-space-* fill is separated by fill and
+   shadow, so its neutral outline is dropped. Form fields keep theirs.
    ============================================================ */
 [class*="bg-space-"][class*="border-space-"]:not(input):not(select):not(textarea) {
   border-color: transparent;
@@ -433,68 +353,35 @@ html.light {
 
 /* ============================================================
    INK ON FILLS
-   `text-white` means "page ink" on the light canvas. On anything filled with
-   an accent it must be the on-accent color instead, in both themes (smoke on
-   Brick Red, charcoal on Pastel Coral / Steel Blue).
+   `text-white` means "page ink" on the light canvas. On accent fills
+   and deep bands it becomes the light on-accent color instead.
    ============================================================ */
-html.light .text-white,
-html.light [class*="text-white/"] { color: var(--c-text) !important; }
+.text-white,
+[class*="text-white/"] { color: var(--c-text) !important; }
 
 .btn-primary, .btn-primary *,
-.btn-gold, .btn-gold *,
 .brand-mark, .brand-mark svg, .brand-mark .text-white,
 .bg-electric-500, .bg-electric-500 .text-white, .bg-electric-500.text-white,
 .bg-electric-600, .bg-electric-600 .text-white, .bg-electric-600.text-white,
 .bg-gold-500, .bg-gold-500 .text-white, .bg-gold-500.text-white,
 .bg-gold-600, .bg-gold-600 .text-white, .bg-gold-600.text-white,
-.badge-blue .text-white, .badge-gold .text-white {
+.text-on-accent {
   color: var(--c-on-accent) !important;
 }
 
-/* For text on an inline accent fill (style={{ background: color }}). */
-.text-on-accent { color: var(--c-on-accent) !important; }
-
-/* The dashboard member card is Deep Space Blue in both themes. */
+/* The dashboard member card is a deep forest band. */
 .member-card,
 .member-card .text-white,
-.member-card [class*="text-white"] { color: var(--p-smoke) !important; }
+.member-card [class*="text-white"] { color: var(--p-white) !important; }
 
 /* ============================================================
    UTILITIES
    ============================================================ */
 @layer utilities {
-  .transition-fast   { transition: all var(--dur-fast)   var(--ease-smooth); }
-  .transition-normal { transition: all var(--dur-normal) var(--ease-smooth); }
-  .transition-slow   { transition: all var(--dur-slow)   var(--ease-smooth); }
-
   .text-balance { text-wrap: balance; }
 
-  .gradient-border { border: 2px solid var(--c-border); }
-
-  .clip-path-wave { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
-
-  .delay-75  { animation-delay:  75ms; }
-  .delay-150 { animation-delay: 150ms; }
-  .delay-200 { animation-delay: 200ms; }
-  .delay-300 { animation-delay: 300ms; }
-  .delay-500 { animation-delay: 500ms; }
-  .delay-700 { animation-delay: 700ms; }
-
-  /* TSA heading font utility */
   .font-display {
     font-family: var(--font-heading);
-    font-weight: 400;
+    font-weight: 500;
   }
-}
-
-/* ============================================================
-   GLOBAL ANIMATIONS
-   ============================================================ */
-@keyframes gradientShift {
-  0%, 100% { background-position:   0% 50%; }
-  50%       { background-position: 100% 50%; }
-}
-@keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position:  200% center; }
 }

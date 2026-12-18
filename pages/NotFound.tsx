@@ -7,19 +7,19 @@ import { TOTAL_COMPETITIONS } from '../data/competitions';
 
 /** Popular destinations, so a wrong URL still leads somewhere useful. */
 const SUGGESTIONS = [
-  { to: '/competitions', label: 'Competitions', desc: `All ${TOTAL_COMPETITIONS} TSA events and this season's themes` },
-  { to: '/join',         label: 'Join the Chapter', desc: 'Membership steps and forms' },
+  { to: '/competitions', label: 'Competitions', desc: `All ${TOTAL_COMPETITIONS} events and this year's themes` },
+  { to: '/join',         label: 'Join', desc: 'How to sign up' },
   { to: '/events',       label: 'Events', desc: 'Meetings, competitions and deadlines' },
-  { to: '/officers',     label: 'Officer Team', desc: 'Who runs the chapter' },
+  { to: '/officers',     label: 'Officers', desc: 'Who runs the chapter' },
   { to: '/resources',    label: 'Resources', desc: 'Study guides and rulebooks' },
-  { to: '/contact',      label: 'Contact', desc: 'Get in touch with an officer' },
+  { to: '/contact',      label: 'Contact', desc: 'Send us a message' },
 ];
 
 const NotFound: React.FC = () => (
   <div>
     <SEO
       title="Page not found"
-      description="That page does not exist. Find competitions, events, resources and membership information for Little Elm High School TSA."
+      description="That page doesn't exist. Here are some places to go instead."
     />
 
     <section className="relative overflow-hidden" style={{ paddingTop: 'var(--section-py)', paddingBottom: 'var(--section-py)' }}>
@@ -27,8 +27,8 @@ const NotFound: React.FC = () => (
         <SectionHeader
           as="h1"
           eyebrow="404"
-          title="We could not find that page"
-          dek="The link may be out of date, or the page may have moved. Everything below is still here."
+          title="We can't find that page"
+          dek="The link might be old, or the page may have moved. Try one of these instead."
         />
         <div className="mt-8 flex flex-wrap gap-4 justify-center">
           <Link to="/" className="btn-primary text-base px-7 py-3.5">
@@ -49,7 +49,7 @@ const NotFound: React.FC = () => (
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-bold text-ink mb-1">{s.label}</h2>
-                  <p className="text-sm text-ink-dim leading-relaxed">{s.desc}</p>
+                  <p className="text-base text-ink-dim leading-relaxed">{s.desc}</p>
                 </div>
                 <ArrowRight size={16} className="mt-1 flex-shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5" />
               </div>

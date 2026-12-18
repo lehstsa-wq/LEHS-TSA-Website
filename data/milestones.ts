@@ -1,7 +1,4 @@
-/**
- * Chapter milestones. Real, dated outcomes used both as the About page
- * timeline and as the short case studies on the home page.
- */
+/** Chapter milestones, shown as the About page timeline. */
 export interface Milestone {
   year: string;
   title: string;
@@ -9,45 +6,43 @@ export interface Milestone {
   accent: string;
 }
 
-/**
- * The chapter was chartered in the 2022-2023 school year. Every "years of
- * excellence" style figure on the site derives from this constant so the
- * number can never disagree with itself from one page to the next.
- */
+/** The chapter was chartered in the 2022-2023 school year. */
 export const FOUNDING_SEASON_START = 2022;
 
 /** Completed competition seasons: 2022-23, 2023-24, 2024-25, 2025-26. */
 export const CHAPTER_YEARS = 4;
 
-/** Sentence-case spelling of CHAPTER_YEARS, for prose that opens a sentence. */
-export const CHAPTER_YEARS_WORD =
-  ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][
-    CHAPTER_YEARS
-  ] ?? String(CHAPTER_YEARS);
+/** Headline chapter numbers, shared by the Home and About pages. */
+export const CHAPTER_STATS = [
+  { value: 50, suffix: '+', label: 'Members',             accent: 'var(--accent)' },
+  { value: 20, suffix: '+', label: 'State qualifiers',    accent: 'var(--cta)' },
+  { value: 14, suffix: '+', label: 'National qualifiers', accent: 'var(--accent)' },
+  { value: CHAPTER_YEARS, suffix: '', label: 'Years running', accent: 'var(--cta)' },
+];
 
 export const MILESTONES: Milestone[] = [
   {
     year: '2022',
-    title: 'Chapter Founded',
-    body: 'Little Elm High School officially chartered its TSA chapter with its first 10 founding members.',
-    accent: '#6a9bcc',
+    title: 'We got started',
+    body: 'Ten students started the TSA chapter at Little Elm High School.',
+    accent: '#1B5E8C',
   },
   {
     year: '2023-2024',
-    title: 'First National Qualifier',
-    body: 'Our chapter sent its first competitor to the National TSA Conference, a first in LEHS TSA history.',
-    accent: '#d97757',
+    title: 'Our first trip to nationals',
+    body: 'For the first time, one of our members qualified for the national TSA conference.',
+    accent: '#B8171D',
   },
   {
     year: '2024-2025',
-    title: 'State and Nationals',
-    body: 'Eight members advanced to the Texas State Conference and went on to compete at Nationals.',
-    accent: '#6a9bcc',
+    title: 'Eight to state, then nationals',
+    body: 'Eight members made it to the Texas state conference and went on to compete at nationals.',
+    accent: '#1B5E8C',
   },
   {
     year: '2025-2026',
-    title: 'Exceeded 50 Members',
-    body: 'Our chapter grew to over 50 members, becoming the largest STEM organization at Little Elm High School.',
-    accent: '#788c5d',
+    title: 'More than 50 members',
+    body: 'We grew past 50 members and became the biggest STEM club at Little Elm High School.',
+    accent: '#56643F',
   },
 ];

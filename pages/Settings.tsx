@@ -11,6 +11,7 @@ import {
 import { SEO } from '../components/SEO';
 import { ImageUpload } from '../components/ImageUpload';
 import { tint } from '../lib/color';
+import { gradeLabel } from '../lib/labels';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
@@ -25,14 +26,6 @@ const INTEREST_OPTIONS = [
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-const gradeLabel = (grade?: string) => {
-  if (!grade) return 'Not set';
-  if (grade === 'Faculty' || grade === 'Alumni') return grade;
-  const n = parseInt(grade);
-  if (isNaN(n)) return grade;
-  const suffix = n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th';
-  return `${n}${suffix} Grade`;
-};
 
 // ─── Shared UI ───────────────────────────────────────────────────────────────
 
@@ -135,7 +128,7 @@ const IdentitySection: React.FC = () => {
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch {
-      await showAlert('Error', 'Failed to update identity. Please try again.');
+      await showAlert('Error', "Your profile didn't save. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -146,7 +139,7 @@ const IdentitySection: React.FC = () => {
   return (
     <div className={card}>
       <SectionHeader
-        title="Identity" subtitle="Display name, photo, and avatar color"
+        title="Profile" subtitle="Your name, photo, and avatar color"
         icon={UserIcon} color="var(--accent)"
         editing={editing} saving={saving} saved={saved}
         onEdit={() => setEditing(true)} onSave={save} onCancel={reset}
@@ -183,7 +176,7 @@ const IdentitySection: React.FC = () => {
                 onChange={setPhoto}
                 shape="circle"
                 size={72}
-                placeholder={<span className="text-2xl font-black">{(name || user.name).charAt(0)}</span>}
+                placeholder={<span className="text-2xl font-bold">{(name || user.name).charAt(0)}</span>}
                 onError={msg => showAlert('Photo', msg)}
               />
             </div>
@@ -206,7 +199,7 @@ const IdentitySection: React.FC = () => {
                   />
                 ))}
               </div>
-              <p className="text-[11px] text-ink-muted mt-2">
+              <p className="text-xs text-ink-muted mt-2">
                 {photo
                   ? 'Your photo is shown instead of the color tile. Remove the photo to use the color.'
                   : 'Used for your initials tile across the portal.'}
@@ -248,7 +241,7 @@ const PersonalSection: React.FC = () => {
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch {
-      await showAlert('Error', 'Failed to save personal info.');
+      await showAlert('Error', "Your info didn't save. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -257,7 +250,7 @@ const PersonalSection: React.FC = () => {
   return (
     <div className={card}>
       <SectionHeader
-        title="Personal Info" subtitle="Grade, contact, and bio"
+        title="About you" subtitle="Grade, contact info, and a short bio"
         icon={Info} color="var(--accent)"
         editing={editing} saving={saving} saved={saved}
         onEdit={() => setEditing(true)} onSave={save} onCancel={reset}
@@ -309,7 +302,7 @@ const PersonalSection: React.FC = () => {
               className={`${inputCls} resize-none`}
             />
           ) : (
-            <p className="text-ink font-medium whitespace-pre-wrap text-sm leading-relaxed">
+            <p className="text-ink font-medium whitespace-pre-wrap text-base leading-relaxed">
               {user.bio || <span className="text-ink-muted italic">No bio written yet</span>}
             </p>
           )}
@@ -350,7 +343,7 @@ const TsaProfileSection: React.FC = () => {
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch {
-      await showAlert('Error', 'Failed to save TSA profile.');
+      await showAlert('Error', "Your TSA profile didn't save. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -370,7 +363,7 @@ const TsaProfileSection: React.FC = () => {
   return (
     <div className={card}>
       <SectionHeader
-        title="TSA Profile" subtitle="Skills, interests, and achievements"
+        title="TSA profile" subtitle="Your skills, interests, and achievements"
         icon={Star} color="var(--cta)"
         editing={editing} saving={saving} saved={saved}
         onEdit={() => setEditing(true)} onSave={save} onCancel={reset}
@@ -472,7 +465,7 @@ const TsaProfileSection: React.FC = () => {
               className={`${inputCls} resize-none`}
             />
           ) : (
-            <p className="text-ink font-medium whitespace-pre-wrap text-sm leading-relaxed">
+            <p className="text-ink font-medium whitespace-pre-wrap text-base leading-relaxed">
               {user.achievements || <span className="text-ink-muted italic">No achievements listed</span>}
             </p>
           )}
@@ -516,8 +509,8 @@ const AccountInfoSection: React.FC = () => {
           <Shield size={18} className="text-ink-muted" />
         </div>
         <div>
-          <h3 className="font-bold text-ink text-sm">Account Information</h3>
-          <p className="text-xs text-ink-muted mt-0.5">Managed by chapter officers, contact an officer to change</p>
+          <h3 className="font-bold text-ink text-sm">Account details</h3>
+          <p className="text-xs text-ink-muted mt-0.5">Officers manage these. Ask an officer if something needs changing.</p>
         </div>
       </div>
       <div className="px-6 py-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -527,7 +520,7 @@ const AccountInfoSection: React.FC = () => {
               <Icon size={15} className="text-ink-muted" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider">{label}</p>
+              <p className="text-xs font-bold text-ink-muted uppercase tracking-wider">{label}</p>
               {badge ? (
                 <span className={`text-xs font-bold px-2 py-0.5 rounded-full capitalize ${badge}`}>{value}</span>
               ) : (
@@ -554,8 +547,8 @@ const Settings: React.FC = () => {
 
       <div className="max-w-2xl mx-auto space-y-5">
         <div className="mb-2">
-          <h1 className="text-3xl font-bold text-ink">Settings</h1>
-          <p className="text-ink-muted mt-1 text-sm">Manage your profile and TSA account details.</p>
+          <h1 className="hero-title">Settings</h1>
+          <p className="text-ink-muted mt-1 text-sm">Update your profile and account.</p>
         </div>
 
         <IdentitySection />

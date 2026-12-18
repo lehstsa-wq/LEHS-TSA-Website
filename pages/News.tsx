@@ -36,17 +36,17 @@ const News: React.FC = () => {
 
   return (
     <div>
-      <SEO title="News" description="LEHS TSA announcements, updates, and chapter news." />
+      <SEO title="News" description="Announcements and deadlines from Little Elm TSA." />
 
       {/* Hero */}
       <section className="relative py-6 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={{ y: 30 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
             <SectionHeader
               as="h1"
-              eyebrow="Updates"
-              title="Chapter News"
-              dek="Announcements, deadlines, competition news, and chapter updates, all in one place."
+              eyebrow="News"
+              title="What's new"
+              dek="Announcements and deadlines from the officers."
             />
           </motion.div>
         </div>
@@ -79,7 +79,7 @@ const News: React.FC = () => {
           <div className="space-y-5">
             {/* Pinned first */}
             {filteredPinned.map((item) => (
-              <motion.div key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}
+              <motion.div key={item.id} initial={{ y: 20 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}
                 className="card border-gold-300/30 relative group overflow-hidden">
                 {/* Pinned stripe */}
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gold-500" />
@@ -93,7 +93,7 @@ const News: React.FC = () => {
                       <span className="text-xs text-ink-muted">{item.date}</span>
                     </div>
                     <h3 className="font-bold text-lg text-ink mb-2 group-hover:text-electric-400 transition-colors">{item.title}</h3>
-                    <p className="text-sm text-ink-dim leading-relaxed">{item.content}</p>
+                    <p className="text-base text-ink-dim leading-relaxed whitespace-pre-line">{item.content}</p>
                     <div className="flex items-center gap-1.5 mt-4 text-xs text-ink-muted">
                       {item.author}
                     </div>
@@ -104,9 +104,9 @@ const News: React.FC = () => {
 
             {/* Regular */}
             {filteredRegular.map((item) => (
-              <motion.div key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}
+              <motion.div key={item.id} initial={{ y: 20 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}
                 className="card group relative overflow-hidden">
-                <div className="highlight-bar opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="highlight-bar opacity-0 group-hover:opacity-100" />
                 <div className="flex items-start gap-4">
                   <div className="flex-1 pl-3">
                     <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -114,7 +114,7 @@ const News: React.FC = () => {
                       <span className="text-xs text-ink-muted">{item.date}</span>
                     </div>
                     <h3 className="font-bold text-ink mb-1.5 group-hover:text-electric-400 transition-colors">{item.title}</h3>
-                    <p className="text-sm text-ink-dim leading-relaxed">{item.content}</p>
+                    <p className="text-base text-ink-dim leading-relaxed whitespace-pre-line">{item.content}</p>
                     <div className="flex items-center gap-1.5 mt-3 text-xs text-ink-muted">
                       {item.author}
                     </div>

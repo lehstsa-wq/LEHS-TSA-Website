@@ -53,7 +53,7 @@ const PrivacyPolicy: React.FC = () => {
               Legal
             </div>
           </div>
-          <h1 className="text-4xl lg:text-5xl font-black text-ink tracking-tight mb-3">
+          <h1 className="hero-title mb-3">
             Privacy Policy
           </h1>
           <p className="text-ink-muted text-base">
@@ -75,16 +75,16 @@ const PrivacyPolicy: React.FC = () => {
         <div className="space-y-6">
           {SECTIONS.map((section, i) => (
             <div key={i} className="bg-space-800/50 border border-space-500/40 rounded-2xl p-6">
-              <h2 className="text-base font-black text-ink mb-3 flex items-center gap-2">
+              <h2 className="text-base font-semibold text-ink mb-3 flex items-center gap-2">
                 <span
-                  className="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-black text-on-accent flex-shrink-0"
+                  className="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold text-on-accent flex-shrink-0"
                   style={{ background: 'var(--accent)' }}
                 >
                   {i + 1}
                 </span>
                 {section.title}
               </h2>
-              <p className="text-ink-dim text-sm leading-relaxed">{section.body}</p>
+              <p className="text-ink-dim text-base leading-relaxed">{section.body}</p>
             </div>
           ))}
         </div>

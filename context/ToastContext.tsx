@@ -56,7 +56,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             <p className="text-sm font-medium">{toast.message}</p>
             <button 
               onClick={() => removeToast(toast.id)}
-              className="ml-auto shrink-0 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="ml-auto shrink-0 p-1 rounded-lg hover:bg-black/5 transition-colors"
             >
               <X size={16} />
             </button>

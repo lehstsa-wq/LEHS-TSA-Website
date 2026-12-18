@@ -37,9 +37,9 @@ const Interests: React.FC = () => {
     setWithdrawingId(interest.id);
     try {
       await deleteInterest(interest.id);
-      showToast('Interest withdrawn.', 'success');
+      showToast('Removed. The officers will no longer see it.', 'success');
     } catch {
-      showToast('Failed to withdraw. Try again.', 'error');
+      showToast("We couldn't remove that. Please try again.", 'error');
     } finally {
       setWithdrawingId(null);
     }
@@ -56,11 +56,11 @@ const Interests: React.FC = () => {
             <div className="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-electric-400 uppercase bg-electric-500/10 rounded-full border border-electric-500/20">
               Member Interests
             </div>
-            <h1 className="text-3xl lg:text-4xl font-bold text-ink">
+            <h1 className="hero-title">
               Team Finder
             </h1>
             <p className="text-ink-muted mt-2">
-              Find teammates for your competitions. See who else is interested and connect.
+              See who else wants to do the same events as you, and team up.
             </p>
           </div>
 
@@ -174,7 +174,7 @@ const Interests: React.FC = () => {
 
                     {interest.skills.length > 0 && (
                       <div className="mb-3">
-                        <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5">Skills</p>
+                        <p className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5">Skills</p>
                         <div className="flex flex-wrap gap-1.5">
                           {interest.skills.map(skill => (
                             <span key={skill} className="px-2 py-0.5 bg-electric-500/10 text-electric-400 text-xs rounded-md border border-electric-500/20 font-medium">
@@ -187,7 +187,7 @@ const Interests: React.FC = () => {
 
                     {(interest.teamMembers ?? []).length > 0 && (
                       <div className="mb-3">
-                        <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-1.5">Team Members</p>
+                        <p className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5">Team Members</p>
                         <div className="flex flex-wrap gap-1.5">
                           {(interest.teamMembers ?? []).map((member, i) => (
                             <span key={i} className="px-2 py-0.5 bg-space-700/40 text-ink-dim text-xs rounded-md border border-space-500/30">
@@ -207,8 +207,8 @@ const Interests: React.FC = () => {
                 ))
               ) : (
                 <div className="col-span-full text-center py-12 border border-space-500/30 rounded-2xl">
-                  <h3 className="text-lg font-bold text-ink mb-1">No members found</h3>
-                  <p className="text-ink-muted text-sm">Try adjusting your search or filters.</p>
+                  <h3 className="text-lg font-bold text-ink mb-1">No one matches</h3>
+                  <p className="text-ink-muted text-sm">Try a different search or clear the filters.</p>
                 </div>
               )}
             </div>

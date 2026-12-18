@@ -26,7 +26,7 @@ export const Breadcrumbs: React.FC = () => {
 
               return (
                 <li key={to} className="flex items-center">
-                  <span className="text-space-500/60 mx-1 text-xs">/</span>
+                  <span aria-hidden="true" className="text-ink-muted mx-1 text-xs">/</span>
                   {isLast ? (
                     <span className="text-xs font-bold text-ink uppercase tracking-wide" aria-current="page">
                       {formattedName}

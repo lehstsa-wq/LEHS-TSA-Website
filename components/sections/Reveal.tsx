@@ -44,8 +44,8 @@ export const Reveal: React.FC<RevealProps> = ({ delay = 0, className, children }
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 24 }}
-      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      initial={{ y: 24 }}
+      animate={show ? { y: 0 } : { y: 24 }}
       transition={{ duration: 0.5, delay: delay / 1000, ease: [0.4, 0, 0.2, 1] }}
     >
       {children}

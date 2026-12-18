@@ -17,7 +17,7 @@ export const AccountStatusScreen: React.FC = () => {
         <div className="w-16 h-16 bg-electric-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <Icon className="text-electric-400" size={30} />
         </div>
-        <h1 className="text-[28px] font-black tracking-tight text-ink mb-3">
+        <h1 className="section-title mb-3">
           {pending ? 'Awaiting approval' : 'Account not active'}
         </h1>
         <p className="text-ink-dim leading-relaxed mb-6">
@@ -102,8 +102,8 @@ export const PasswordChoicePrompt: React.FC = () => {
         <div className="w-14 h-14 bg-electric-500/10 rounded-2xl flex items-center justify-center mb-4">
           <KeyRound className="text-electric-400" size={26} />
         </div>
-        <h2 id="password-choice-title" className="text-2xl font-black text-ink mb-2">Your password</h2>
-        <p className="text-sm text-ink-dim leading-relaxed mb-5">
+        <h2 id="password-choice-title" className="text-2xl font-semibold text-ink mb-2">Your password</h2>
+        <p className="text-base text-ink-dim leading-relaxed mb-5">
           You joined with an access code, and that code is still your password. Members now choose their own
           passwords. Would you like to keep your access code as your password, or set a new one? Either way,
           officers can't see your password.

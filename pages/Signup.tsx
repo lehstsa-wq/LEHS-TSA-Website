@@ -29,7 +29,7 @@ const Signup: React.FC = () => {
     setError('');
 
     if (!ageConfirmed) {
-      setError('You must be 13 years of age or older to create an account.');
+      setError('You need to be 13 or older to make an account.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -45,7 +45,7 @@ const Signup: React.FC = () => {
       return;
     }
     if (!isParent && !grade) {
-      setError('Please select your grade.');
+      setError('Please choose your grade.');
       return;
     }
     if (isParent && parentOf.trim().length < 2) {
@@ -70,7 +70,7 @@ const Signup: React.FC = () => {
       navigate('/dashboard');
     } catch (err: any) {
       if (!err.message?.includes('already registered')) console.error("Signup error:", err);
-      setError(err.message || 'Registration failed. Please try again.');
+      setError(err.message || "We couldn't create your account. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -78,15 +78,15 @@ const Signup: React.FC = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12">
-      <SEO title="Sign Up" description="Create an account for the Little Elm High School TSA Member Portal." />
-      <div className="w-full max-w-[460px] bg-space-800 rounded-2xl p-8 animate-fade-in">
+      <SEO title="Sign up" description="Create a Little Elm TSA member account." />
+      <div className="login-card w-full max-w-[460px] rounded-2xl p-8 animate-fade-in">
         <div className="text-center mb-7">
           <div className="w-16 h-16 bg-electric-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <UserPlus className="text-electric-400" size={32} />
           </div>
-          <h1 className="text-[28px] font-black tracking-tight text-ink mb-2">Join LEHS TSA</h1>
+          <h1 className="section-title mb-2">Create your account</h1>
           <p className="text-ink-muted">
-            Create your account. An officer will approve it before you can use the member portal.
+            An officer needs to approve your account before you can sign in.
           </p>
         </div>
 
@@ -144,7 +144,7 @@ const Signup: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="signup-name" className={labelClass}>Full Name</label>
+            <label htmlFor="signup-name" className={labelClass}>Full name</label>
             <div className="relative">
               <input id="signup-name" type="text" value={name} onChange={e => setName(e.target.value)}
                 placeholder="Jane Doe" autoComplete="name" className={fieldClass} required />
@@ -163,11 +163,11 @@ const Signup: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-1">
-              <label htmlFor="signup-grade" className={labelClass}>Grade Level</label>
+              <label htmlFor="signup-grade" className={labelClass}>Grade</label>
               <div className="relative">
                 <select id="signup-grade" value={grade} onChange={e => setGrade(e.target.value)}
                   className={`${fieldClass} appearance-none cursor-pointer`} required>
-                  <option value="" disabled>Select Grade</option>
+                  <option value="" disabled>Choose your grade</option>
                   <option>9th Grade</option>
                   <option>10th Grade</option>
                   <option>11th Grade</option>
@@ -199,15 +199,15 @@ const Signup: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="signup-password-confirm" className={labelClass}>Confirm Password</label>
+            <label htmlFor="signup-password-confirm" className={labelClass}>Confirm password</label>
             <div className="relative">
               <input id="signup-password-confirm" type="password" value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)} autoComplete="new-password"
                 className={fieldClass} required />
               <Lock size={18} className="absolute left-3.5 top-3.5 text-ink-muted pointer-events-none" />
             </div>
-            <p className="text-[11px] text-ink-muted ml-1">
-              Your password is never visible to officers or anyone else.
+            <p className="text-xs text-ink-muted ml-1">
+              No one else can see your password, including officers.
             </p>
           </div>
 
@@ -218,8 +218,8 @@ const Signup: React.FC = () => {
               onChange={e => setAgeConfirmed(e.target.checked)}
               className="mt-0.5 w-4 h-4 rounded accent-electric-500 cursor-pointer flex-shrink-0"
             />
-            <span className="text-xs text-ink-muted leading-relaxed">
-              I confirm that I am <strong className="text-ink">13 years of age or older</strong>. This site does not collect data from children under 13 in compliance with COPPA.
+            <span className="text-sm text-ink-muted leading-relaxed">
+              I'm <strong className="text-ink">13 or older</strong>. To follow the law (COPPA), we don't collect information from children under 13.
             </span>
           </label>
 
@@ -232,7 +232,7 @@ const Signup: React.FC = () => {
               <Loader2 className="animate-spin" size={20} />
             ) : (
               <>
-                Request Account
+                Request an account
                 <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform duration-200" />
               </>
             )}
@@ -242,7 +242,7 @@ const Signup: React.FC = () => {
         <div className="mt-8 pt-6 border-t border-space-500/30 text-center">
           <p className="text-ink-muted text-sm">
             Already have an account?{' '}
-            <Link to="/login" className="text-electric-400 hover:text-electric-300 font-bold transition-colors">Sign In</Link>
+            <Link to="/login" className="text-electric-400 hover:text-electric-300 font-bold transition-colors">Sign in</Link>
           </p>
         </div>
       </div>

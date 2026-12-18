@@ -47,7 +47,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   label,
   description,
   href,
-  accent = 'var(--c-blue)',
+  accent = 'var(--accent)',
 }) => {
   const body = (
     <div
@@ -65,7 +65,7 @@ export const StatCard: React.FC<StatCardProps> = ({
         </div>
         <h3 className="mt-2 text-sm font-bold uppercase tracking-wide text-ink">{label}</h3>
         {description && (
-          <p className="mt-3 text-sm leading-relaxed text-ink-dim">{description}</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-dim">{description}</p>
         )}
       </div>
     </div>
