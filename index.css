@@ -87,7 +87,49 @@
   --login-input-bg:     var(--c-bg);
   --login-input-border: var(--c-border);
 
+  --shadow-nav:   0 1px 0 #E4E4DE;
+  --shadow-modal: 0 0 0 1px #C9CCC3;
+
   color-scheme: light;
+}
+
+/* ── Dark theme ──────────────────────────────────────────────
+   Set by data-theme="dark" on <html> (see index.html and
+   components/AppearanceSetting.tsx). Only roles change; the palette hues
+   stay, lifted where they carry text. Ratios are against --c-bg. */
+:root[data-theme="dark"] {
+  --p-paper:      #0E1621;   /* canvas: deep navy */
+  --p-slate:      #1A3D5C;   /* feature bands, lifted off the canvas */
+  --p-slate-deep: #132F4A;
+
+  --c-bg:           var(--p-paper);
+  --c-surface:      #131D2A;
+  --c-card:         #172231;
+  --c-border:       #6F86A3;   /* 4.9:1 for form controls */
+  --c-border-muted: #26344A;
+
+  --c-text:       #E6ECF3;     /* 15.3:1 */
+  --c-text-dim:   #C0CBD8;     /* 11.1:1 */
+  --c-text-muted: #98A6B8;     /* 7.3:1 */
+  --c-text-ghost: #98A6B8;
+
+  --accent:       #6CB4E4;     /* 8.0:1; dark ink on fills */
+  --accent-hover: #93C8EC;
+  --cta:          #FF8A80;     /* 7.9:1 */
+  --cta-hover:    #FFA79F;
+  --alert:        #FF8A80;
+  --alert-hover:  #FFA79F;
+  --c-on-accent:  #0B1622;
+
+  --space-600: #1E2B3D;
+  --space-500: #3F5470;
+
+  --shadow-card:       0 0 0 1px #26344A;
+  --shadow-card-hover: 0 0 0 1px #37496A;
+  --shadow-nav:        0 1px 0 #26344A;
+  --shadow-modal:      0 0 0 1px #37496A;
+
+  color-scheme: dark;
 }
 
 /* ============================================================
@@ -228,8 +270,8 @@
     font-family: var(--font-body);
     letter-spacing: 0.04em;
   }
-  .badge-blue   { background: color-mix(in srgb, var(--p-blue) 12%, var(--p-white)); color: var(--accent); }
-  .badge-gold   { background: color-mix(in srgb, var(--p-red) 9%, var(--p-white));    color: var(--cta); }
+  .badge-blue   { background: color-mix(in srgb, var(--p-blue) 12%, var(--c-card)); color: var(--accent); }
+  .badge-gold   { background: color-mix(in srgb, var(--p-red) 9%, var(--c-card));    color: var(--cta); }
   .badge-purple { background: var(--p-slate); color: var(--p-white); }
   .badge-green  { background: var(--p-rainette); color: var(--p-ink); }
 

@@ -72,8 +72,8 @@ export default {
         '2xl':   'var(--shadow-card-hover)',
         card:    'var(--shadow-card)',
         'card-hover': 'var(--shadow-card-hover)',
-        nav:     '0 1px 0 #E4E4DE',
-        modal:   '0 0 0 1px #C9CCC3',
+        nav:     'var(--shadow-nav)',
+        modal:   'var(--shadow-modal)',
         inner:   'none',
       },
       animation: {

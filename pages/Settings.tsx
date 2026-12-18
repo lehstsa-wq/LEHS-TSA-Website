@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { ImageUpload } from '../components/ImageUpload';
+import { AppearanceSetting } from '../components/AppearanceSetting';
 import { tint } from '../lib/color';
 import { gradeLabel } from '../lib/labels';
 
@@ -555,6 +556,7 @@ const Settings: React.FC = () => {
         <PersonalSection />
         <TsaProfileSection />
         <AccountInfoSection />
+        <AppearanceSetting />
 
         {/* Sign out */}
         <div className="bg-space-800 rounded-2xl shadow-card border border-gold-500/20 px-6 py-5 flex items-center justify-between">

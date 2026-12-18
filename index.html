@@ -9,6 +9,18 @@
     <meta name="description" content="Little Elm High School Technology Student Association. Compete. Innovate. Lead. Join Texas's most driven TSA chapter." />
     <meta name="theme-color" content="#FBFBF9" />
     <meta name="color-scheme" content="light" />
+    <!-- Light by default; apply dark before first paint if it was picked in Settings. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#0E1621');
+        }
+      })();
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />

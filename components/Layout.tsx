@@ -164,7 +164,7 @@ export const Navbar: React.FC = () => {
             {/* ── Logo ── */}
             <Link to="/" aria-label="LEHS TSA home" className="flex items-center gap-3 group shrink-0">
               <div className="brand-mark w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 group-hover:scale-105" style={{ backgroundColor: 'var(--accent)' }}>
-                <Cpu size={18} />
+                <span aria-hidden="true" className="font-heading font-bold leading-none tracking-tight" style={{ fontSize: 12 }}>TSA</span>
               </div>
               <div className="hidden sm:flex flex-col leading-none">
                 <span className="font-heading font-semibold text-base text-ink">LEHS TSA</span>
@@ -335,7 +335,7 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center justify-between p-5 border-b border-space-500/50">
                 <div className="flex items-center gap-3">
                   <div className="brand-mark w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--accent)' }}>
-                    <Cpu size={16} />
+                    <span aria-hidden="true" className="font-heading font-bold leading-none tracking-tight" style={{ fontSize: 11 }}>TSA</span>
                   </div>
                   <span className="font-heading font-semibold text-ink">LEHS TSA</span>
                 </div>
@@ -528,7 +528,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="brand-mark w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'var(--accent)' }}>
-                <Cpu size={18} />
+                <span aria-hidden="true" className="font-heading font-bold leading-none tracking-tight" style={{ fontSize: 12 }}>TSA</span>
               </div>
               <div>
                 <div className="font-heading font-semibold text-ink text-base">LEHS TSA</div>

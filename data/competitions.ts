@@ -470,7 +470,7 @@ export const COMPETITIONS = [
     id: 'software-dev',
     title: 'Software Development',
     category: 'ict',
-    description: 'Participants use knowledge of cutting-edge technologies to design and implement a software development project.',
+    description: 'Participants use what they know about current technology to design and build a software project.',
     imageUrl: 'https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&q=80&w=800',
     details: {
       theme: 'Develop a software application that improves how people learn, teach, practice, or develop new skills.',
